@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المتابعة والتواصل المدرسي الذكية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+        }
+        :root {
+            --primary-color: #1e40af;
+            --primary-light: #dbeafe;
+        }
+        .bg-primary { background-color: var(--primary-color); }
+        .text-primary { color: var(--primary-color); }
+        .border-primary { border-color: var(--primary-color); }
+        .bg-primary-light { background-color: var(--primary-light); }
+        .tab-active {
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-12">
+
+    <!-- Header -->
+    <header class="bg-primary text-white shadow-lg sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-2xl font-bold border border-white/25" id="schoolLogoBadge">
+                    🏫
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight" id="headerSchoolName">متوسطة الأمل الأهلية للبنين</h1>
+                    <p class="text-xs md:text-sm text-white/80" id="headerSubTitle">نظام المتابعة والتواصل السريع مع أولياء الأمور</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="switchTab('settings')" class="bg-white/15 hover:bg-white/25 text-white px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition">
+                    <span>⚙️</span>
+                    <span>تخصيص المدرسة</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-sm border-b sticky top-[76px] z-40 overflow-x-auto">
+        <div class="max-w-6xl mx-auto px-4 flex gap-6 whitespace-nowrap">
+            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="py-3.5 px-2 text-sm md:text-base tab-active transition">
+                📊 لوحة المتابعة
+            </button>
+            <button onclick="switchTab('attendance')" id="tab-attendance" class="py-3.5 px-2 text-sm md:text-base text-gray-600 hover:text-gray-900 transition">
+                📋 سجل الغيابات (واتساب)
+            </button>
+            <button onclick="switchTab('grades')" id="tab-grades" class="py-3.5 px-2 text-sm md:text-base text-gray-600 hover:text-gray-900 transition">
+                🎓 بطاقة الدرجات المصورة
+            </button>
+            <button onclick="switchTab('announcements')" id="tab-announcements" class="py-3.5 px-2 text-sm md:text-base text-gray-600 hover:text-gray-900 transition">
+                📢 التبليغات والواجبات
+            </button>
+            <button onclick="switchTab('settings')" id="tab-settings" class="py-3.5 px-2 text-sm md:text-base text-gray-600 hover:text-gray-900 transition">
+                ⚙️ إعدادات المدرسة
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 mt-6">
+
+        <!-- 1. DASHBOARD SECTION -->
+        <section id="sec-dashboard" class="space-y-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <p class="text-sm text-gray-500">إجمالي الطلبة</p>
+                    <p class="text-3xl font-extrabold text-gray-800 mt-1" id="statTotal">240</p>
+                    <span class="text-xs text-green-600 font-semibold">المرحلة المتوسطة</span>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <p class="text-sm text-gray-500">الحضور اليومي</p>
+                    <p class="text-3xl font-extrabold text-green-600 mt-1" id="statPresent">234</p>
+                    <span class="text-xs text-gray-400">نسبة الحضور 97.5%</span>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <p class="text-sm text-gray-500">الغيابات اليوم</p>
+                    <p class="text-3xl font-extrabold text-red-600 mt-1" id="statAbsent">6</p>
+                    <span class="text-xs text-red-500 font-semibold">بانتظار الإشعار</span>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <p class="text-sm text-gray-500">التاريخ اليوم</p>
+                    <p class="text-lg font-bold text-primary mt-2" id="todayDateDisplay"></p>
+                    <span class="text-xs text-gray-400">العام الدراسي 2026-2027</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h2 class="text-lg font-bold mb-4 text-gray-800">إجراءات سريعة للإدارة</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button onclick="switchTab('attendance')" class="p-4 rounded-xl border-2 border-dashed border-blue-200 hover:border-blue-500 bg-blue-50/50 text-right flex items-center gap-4 transition">
+                        <span class="text-3xl">📲</span>
+                        <div>
+                            <h3 class="font-bold text-blue-900">تسجيل الغيابات وإرسال تنبيه</h3>
+                            <p class="text-xs text-blue-700 mt-1">إشعار فوري لولي الأمر عبر واتساب بضغطة زر</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('grades')" class="p-4 rounded-xl border-2 border-dashed border-emerald-200 hover:border-emerald-500 bg-emerald-50/50 text-right flex items-center gap-4 transition">
+                        <span class="text-3xl">📄</span>
+                        <div>
+                            <h3 class="font-bold text-emerald-900">إصدار بطاقة درجات مصورة</h3>
+                            <p class="text-xs text-emerald-700 mt-1">توليد صورة رسمية باسم المدرسة جاهزة للإرسال</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('announcements')" class="p-4 rounded-xl border-2 border-dashed border-amber-200 hover:border-amber-500 bg-amber-50/50 text-right flex items-center gap-4 transition">
+                        <span class="text-3xl">📢</span>
+                        <div>
+                            <h3 class="font-bold text-amber-900">نشر تبليغ أو جدول امتحانات</h3>
+                            <p class="text-xs text-amber-700 mt-1">قوالب جاهزة للتبليغات المدرسية الرسمية</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ATTENDANCE SECTION -->
+        <section id="sec-attendance" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800">سجل الغيابات والتنبيه الفوري</h2>
+                        <p class="text-sm text-gray-500">اختر الصف والشعبة، ثم حدد الطالب الغائب لإرسال إشعار واتساب لولي أمره</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="gradeFilter" onchange="renderStudents()" class="border rounded-xl px-4 py-2 text-sm font-semibold bg-gray-50">
+                            <option value="all">جميع الصفوف</option>
+                            <option value="الأول المتوسط">الأول المتوسط</option>
+                            <option value="الثاني المتوسط">الثاني المتوسط</option>
+                            <option value="الثالث المتوسط">الثالث المتوسط</option>
+                        </select>
+                        <button onclick="openAddStudentModal()" class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-bold hover:opacity-90">
+                            + إضافة طالب
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b text-gray-600 text-sm">
+                                <th class="py-3 px-4">اسم الطالب</th>
+                                <th class="py-3 px-4">الصف والشعبة</th>
+                                <th class="py-3 px-4">رقم ولي الأمر</th>
+                                <th class="py-3 px-4 text-center">الحالة اليوم</th>
+                                <th class="py-3 px-4 text-center">الإجراء الفوري</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody" class="divide-y text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GRADES CARD GENERATOR -->
+        <section id="sec-grades" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Input Form -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <h2 class="text-lg font-bold text-gray-800">بيانات الطالب والدرجات</h2>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">اسم الطالب الثلاثي</label>
+                        <input type="text" id="cardStudentName" value="علي حسين محمد" oninput="updateGradeCard()" class="w-full border rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">الصف والشعبة</label>
+                            <input type="text" id="cardStudentClass" value="الثاني المتوسط - أ" oninput="updateGradeCard()" class="w-full border rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">الفصل / الامتحان</label>
+                            <input type="text" id="cardExamTitle" value="نتائج الشهر الأول" oninput="updateGradeCard()" class="w-full border rounded-xl px-3 py-2 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-2 border-t">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600">التربية الإسلامية</label>
+                            <input type="number" id="g_islamic" value="92" min="0" max="100" oninput="updateGradeCard()" class="w-full border rounded-lg px-3 py-1.5 text-sm mt-1">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600">اللغة العربية</label>
+                            <input type="number" id="g_arabic" value="85" min="0" max="100" oninput="updateGradeCard()" class="w-full border rounded-lg px-3 py-1.5 text-sm mt-1">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600">اللغة الإنكليزية</label>
+                            <input type="number" id="g_english" value="88" min="0" max="100" oninput="updateGradeCard()" class="w-full border rounded-lg px-3 py-1.5 text-sm mt-1">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600">الرياضيات</label>
+                            <input type="number" id="g_math" value="95" min="0" max="100" oninput="updateGradeCard()" class="w-full border rounded-lg px-3 py-1.5 text-sm mt-1">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600">العلوم / الفيزياء والكيمياء</label>
+                            <input type="number" id="g_science" value="90" min="0" max="100" oninput="updateGradeCard()" class="w-full border rounded-lg px-3 py-1.5 text-sm mt-1">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600">الاجتماعيات</label>
+                            <input type="number" id="g_social" value="84" min="0" max="100" oninput="updateGradeCard()" class="w-full border rounded-lg px-3 py-1.5 text-sm mt-1">
+                        </div>
+                    </div>
+
+                    <button onclick="downloadElementAsImage('gradeCardPreview', 'بطاقة-درجات-طالب.png')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
+                        <span>📥</span>
+                        <span>حفظ البطاقة كصورة (PNG) للإرسال</span>
+                    </button>
+                </div>
+
+                <!-- Live Preview Card -->
+                <div class="lg:col-span-7 flex flex-col items-center justify-center">
+                    <div id="gradeCardPreview" class="w-full max-w-lg bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
+                        <div class="bg-primary text-white p-5 text-center relative">
+                            <p class="text-xs opacity-80">وزارة التربية — المديرية العامة للتربية</p>
+                            <h3 class="text-xl font-extrabold mt-1 preview-school-name">متوسطة الأمل الأهلية للبنين</h3>
+                            <span class="inline-block bg-white/20 px-3 py-0.5 rounded-full text-xs mt-2" id="prevExamTitle">نتائج الشهر الأول</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between items-center bg-gray-50 p-3 rounded-xl border">
+                                <div>
+                                    <span class="text-xs text-gray-500 block">اسم الطالب</span>
+                                    <span class="font-bold text-gray-900" id="prevStudentName">علي حسين محمد</span>
+                                </div>
+                                <div class="text-left">
+                                    <span class="text-xs text-gray-500 block">الصف والشعبة</span>
+                                    <span class="font-bold text-primary" id="prevStudentClass">الثاني المتوسط - أ</span>
+                                </div>
+                            </div>
+
+                            <table class="w-full text-sm border rounded-xl overflow-hidden">
+                                <thead class="bg-primary-light text-primary font-bold">
+                                    <tr>
+                                        <th class="py-2 px-4 text-right">المادة الدراسية</th>
+                                        <th class="py-2 px-4 text-center">الدرجة</th>
+                                        <th class="py-2 px-4 text-center">التقدير</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prevGradesBody" class="divide-y">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+
+                            <div class="grid grid-cols-3 gap-2 text-center pt-2">
+                                <div class="bg-gray-50 p-2.5 rounded-xl border">
+                                    <span class="text-xs text-gray-500 block">المجموع</span>
+                                    <span class="text-lg font-extrabold text-gray-800" id="prevTotal">534</span>
+                                </div>
+                                <div class="bg-gray-50 p-2.5 rounded-xl border">
+                                    <span class="text-xs text-gray-500 block">المعدل</span>
+                                    <span class="text-lg font-extrabold text-primary" id="prevAverage">89.0%</span>
+                                </div>
+                                <div class="bg-gray-50 p-2.5 rounded-xl border">
+                                    <span class="text-xs text-gray-500 block">التقدير العام</span>
+                                    <span class="text-lg font-extrabold text-emerald-600" id="prevRating">جيد جداً</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t flex justify-between items-center text-xs text-gray-500">
+                                <span>إدارة المدرسة: <strong class="preview-principal-name text-gray-700">أ. محمود العراقي</strong></span>
+                                <span id="prevCardDate"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ANNOUNCEMENTS SECTION -->
+        <section id="sec-announcements" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                    <h2 class="text-lg font-bold text-gray-800">إنشاء تبليغ مدرسي سريع</h2>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">قوالب جاهزة سريعة</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="applyTemplate('exam')" class="text-xs bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg font-semibold hover:bg-blue-100">📅 جدول امتحانات</button>
+                            <button onclick="applyTemplate('meeting')" class="text-xs bg-purple-50 text-purple-700 px-3 py-1.5 rounded-lg font-semibold hover:bg-purple-100">🤝 مجلس أولياء الأمور</button>
+                            <button onclick="applyTemplate('holiday')" class="text-xs bg-amber-50 text-amber-700 px-3 py-1.5 rounded-lg font-semibold hover:bg-amber-100">📢 عطلة رسمية</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">عنوان التبليغ</label>
+                        <input type="text" id="annTitle" value="تبليغ هام بخصوص امتحانات نصف السنة" oninput="updateAnnouncement()" class="w-full border rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">نص التبليغ</label>
+                        <textarea id="annBody" rows="5" oninput="updateAnnouncement()" class="w-full border rounded-xl px-3 py-2 text-sm">إلى أولياء الأمور الكرام.. نود إعلامكم بأن امتحانات نصف السنة ستبدأ يوم الأحد القادم في تمام الساعة الثامنة صباحاً. نرجو متابعة أبنائكم والالتزام بالزي المدرسي الموحد.</textarea>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="downloadElementAsImage('annPreviewCard', 'تبليغ-مدرسي.png')" class="flex-1 bg-primary text-white font-bold py-2.5 rounded-xl text-sm hover:opacity-90">
+                            📥 حفظ كصورة
+                        </button>
+                        <button onclick="copyAnnouncementText()" class="flex-1 bg-gray-100 text-gray-800 font-bold py-2.5 rounded-xl text-sm hover:bg-gray-200">
+                            📋 نسخ النص
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 flex items-center justify-center">
+                    <div id="annPreviewCard" class="w-full max-w-lg bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
+                        <div class="bg-primary text-white p-6 text-center">
+                            <div class="text-3xl mb-2">📢</div>
+                            <h3 class="text-lg font-extrabold preview-school-name">متوسطة الأمل الأهلية للبنين</h3>
+                            <p class="text-xs text-white/80 mt-1">إعلان وتبليغ إداري رسمي</p>
+                        </div>
+                        <div class="p-8 text-center space-y-4">
+                            <h4 class="text-xl font-extrabold text-primary" id="prevAnnTitle">تبليغ هام بخصوص امتحانات نصف السنة</h4>
+                            <p class="text-gray-700 leading-relaxed text-base whitespace-pre-line" id="prevAnnBody">إلى أولياء الأمور الكرام.. نود إعلامكم بأن امتحانات نصف السنة ستبدأ يوم الأحد القادم في تمام الساعة الثامنة صباحاً. نرجو متابعة أبنائكم والالتزام بالزي المدرسي الموحد.</p>
+                            <div class="pt-6 border-t text-xs text-gray-500 flex justify-between">
+                                <span>إدارة المدرسة</span>
+                                <span class="preview-school-phone">07700000000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. WHITE-LABEL SETTINGS SECTION -->
+        <section id="sec-settings" class="hidden">
+            <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 space-y-5">
+                <div class="border-b pb-4">
+                    <h2 class="text-xl font-bold text-gray-800">⚙️ تخصيص النظام باسم المدرسة (White-Label)</h2>
+                    <p class="text-sm text-gray-500 mt-1">غيّر هذه البيانات قبل عرض المنصة لأي مدير مدرسة، وسيتحول النظام بالكامل باسم مدرستهم فوراً.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">اسم المدرسة</label>
+                        <input type="text" id="setSchoolName" value="متوسطة الأمل الأهلية للبنين" class="w-full border rounded-xl px-4 py-2.5 text-sm">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">اسم مدير المدرسة</label>
+                            <input type="text" id="setPrincipalName" value="أ. محمود العراقي" class="w-full border rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">رقم هاتف الإدارة</label>
+                            <input type="text" id="setSchoolPhone" value="07700000000" class="w-full border rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">لون هوية المدرسة</label>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="setThemeColor('#1e40af', '#dbeafe')" class="w-10 h-10 rounded-full bg-[#1e40af] ring-2 ring-offset-2 ring-blue-600"></button>
+                            <button onclick="setThemeColor('#065f46', '#d1fae5')" class="w-10 h-10 rounded-full bg-[#065f46]"></button>
+                            <button onclick="setThemeColor('#991b1b', '#fee2e2')" class="w-10 h-10 rounded-full bg-[#991b1b]"></button>
+                            <button onclick="setThemeColor('#5b21b6', '#ede9fe')" class="w-10 h-10 rounded-full bg-[#5b21b6]"></button>
+                            <button onclick="setThemeColor('#92400e', '#fef3c7')" class="w-10 h-10 rounded-full bg-[#92400e]"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="saveSchoolSettings()" class="w-full bg-primary text-white font-bold py-3 rounded-xl shadow hover:opacity-90 transition">
+                    ✅ حفظ وتطبيق التغييرات على المنصة
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Add Student Modal -->
+    <div id="addStudentModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
+            <h3 class="text-lg font-bold">إضافة طالب جديد</h3>
+            <div>
+                <label class="block text-xs font-bold mb-1">اسم الطالب</label>
+                <input type="text" id="newStudentName" placeholder="مثال: مصطفى أحمد كريم" class="w-full border rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-bold mb-1">الصف والشعبة</label>
+                <select id="newStudentClass" class="w-full border rounded-xl px-3 py-2 text-sm">
+                    <option value="الأول المتوسط - أ">الأول المتوسط - أ</option>
+                    <option value="الأول المتوسط - ب">الأول المتوسط - ب</option>
+                    <option value="الثاني المتوسط - أ">الثاني المتوسط - أ</option>
+                    <option value="الثاني المتوسط - ب">الثاني المتوسط - ب</option>
+                    <option value="الثالث المتوسط - أ">الثالث المتوسط - أ</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold mb-1">رقم واتساب ولي الأمر (مع مفتاح العراق 964)</label>
+                <input type="text" id="newStudentPhone" placeholder="9647700000000" class="w-full border rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button onclick="addNewStudent()" class="flex-1 bg-primary text-white font-bold py-2 rounded-xl text-sm">إضافة</button>
+                <button onclick="closeAddStudentModal()" class="flex-1 bg-gray-100 text-gray-700 font-bold py-2 rounded-xl text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default Data
+        let schoolData = JSON.parse(localStorage.getItem('schoolConfig')) || {
+            name: 'متوسطة الأمل الأهلية للبنين',
+            principal: 'أ. محمود العراقي',
+            phone: '07700000000',
+            primaryColor: '#1e40af',
+            primaryLight: '#dbeafe'
+        };
+
+        let students = JSON.parse(localStorage.getItem('schoolStudents')) || [
+            { id: 1, name: 'علي حسين محمد', grade: 'الأول المتوسط - أ', phone: '9647701112233', status: 'present' },
+            { id: 2, name: 'زيد عمر كاظم', grade: 'الأول المتوسط - أ', phone: '9647802223344', status: 'absent' },
+            { id: 3, name: 'سجاد عباس جاسم', grade: 'الثاني المتوسط - ب', phone: '9647713334455', status: 'present' },
+            { id: 4, name: 'حيدر علاء نوري', grade: 'الثالث المتوسط - أ', phone: '9647504445566', status: 'absent' },
+            { id: 5, name: 'يوسف طارق فاضل', grade: 'الثالث المتوسط - أ', phone: '9647725556677', status: 'present' }
+        ];
+
+        // Format Date
+        const todayStr = new Date().toLocaleDateString('ar-IQ', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('todayDateDisplay').innerText = todayStr;
+        document.getElementById('prevCardDate').innerText = todayStr;
+
+        // Tab Switching
+        function switchTab(tabName) {
+            ['dashboard', 'attendance', 'grades', 'announcements', 'settings'].forEach(t => {
+                document.getElementById('sec-' + t).classList.add('hidden');
+                document.getElementById('tab-' + t).classList.remove('tab-active');
+                document.getElementById('tab-' + t).classList.add('text-gray-600');
+            });
+            document.getElementById('sec-' + tabName).classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('tab-active');
+            document.getElementById('tab-' + tabName).classList.remove('text-gray-600');
+        }
+
+        // Apply School Settings
+        function applySchoolConfig() {
+            document.getElementById('headerSchoolName').innerText = schoolData.name;
+            document.querySelectorAll('.preview-school-name').forEach(el => el.innerText = schoolData.name);
+            document.querySelectorAll('.preview-principal-name').forEach(el => el.innerText = schoolData.principal);
+            document.querySelectorAll('.preview-school-phone').forEach(el => el.innerText = schoolData.phone);
+            document.documentElement.style.setProperty('--primary-color', schoolData.primaryColor);
+            document.documentElement.style.setProperty('--primary-light', schoolData.primaryLight);
+
+            document.getElementById('setSchoolName').value = schoolData.name;
+            document.getElementById('setPrincipalName').value = schoolData.principal;
+            document.getElementById('setSchoolPhone').value = schoolData.phone;
+        }
+
+        function setThemeColor(primary, light) {
+            schoolData.primaryColor = primary;
+            schoolData.primaryLight = light;
+            applySchoolConfig();
+        }
+
+        function saveSchoolSettings() {
+            schoolData.name = document.getElementById('setSchoolName').value || 'متوسطة الأمل الأهلية';
+            schoolData.principal = document.getElementById('setPrincipalName').value || 'إدارة المدرسة';
+            schoolData.phone = document.getElementById('setSchoolPhone').value || '';
+            localStorage.setItem('schoolConfig', JSON.stringify(schoolData));
+            applySchoolConfig();
+            alert('تم تحديث بيانات وهوية المدرسة بنجاح!');
+            switchTab('dashboard');
+        }
+
+        // Render Students Attendance
+        function renderStudents() {
+            const filter = document.getElementById('gradeFilter').value;
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = '';
+
+            let filtered = students;
+            if (filter !== 'all') {
+                filtered = students.filter(s => s.grade.includes(filter));
+            }
+
+            filtered.forEach(student => {
+                const isAbsent = student.status === 'absent';
+                const tr = document.createElement('tr');
+                tr.className = isAbsent ? 'bg-red-50/60' : 'hover:bg-gray-50';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-bold text-gray-800">${student.name}</td>
+                    <td class="py-3.5 px-4 text-gray-600">${student.grade}</td>
+                    <td class="py-3.5 px-4 text-gray-500 font-mono text-xs" dir="ltr">${student.phone}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="toggleStatus(${student.id})" class="px-3 py-1 rounded-full text-xs font-bold transition ${isAbsent ? 'bg-red-100 text-red-700 border border-red-300' : 'bg-green-100 text-green-700 border border-green-300'}">
+                            ${isAbsent ? '❌ غائب' : '✅ حاضر'}
+                        </button>
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                        ${isAbsent ? `
+                            <button onclick="sendWhatsAppAbsence('${student.name}', '${student.grade}', '${student.phone}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 shadow-sm transition">
+                                <span>📲</span>
+                                <span>إشعار واتساب</span>
+                            </button>
+                        ` : '<span class="text-xs text-gray-400">—</span>'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updateDashboardStats();
+        }
+
+        function toggleStatus(id) {
+            const st = students.find(s => s.id === id);
+            if (st) {
+                st.status = st.status === 'present' ? 'absent' : 'present';
+                localStorage.setItem('schoolStudents', JSON.stringify(students));
+                renderStudents();
+            }
+        }
+
+        function updateDashboardStats() {
+            const absentCount = students.filter(s => s.status === 'absent').length;
+            const total = 240 + (students.length - 5);
+            document.getElementById('statTotal').innerText = total;
+            document.getElementById('statAbsent').innerText = absentCount;
+            document.getElementById('statPresent').innerText = total - absentCount;
+        }
+
+        function sendWhatsAppAbsence(name, grade, phone) {
+            const msg = `السلام عليكم ورحمة الله وبركاته\nإدارة *${schoolData.name}*\nنود إعلامكم بتسجيل غياب الطالب: *${name}*\nالصف: *${grade}*\nبتاريخ: ${todayStr}.\nيرجى التواصل مع إدارة المدرسة لبيان سبب الغياب، مع التقدير.`;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        // Modal Functions
+        function openAddStudentModal() {
+            document.getElementById('addStudentModal').classList.remove('hidden');
+            document.getElementById('addStudentModal').classList.add('flex');
+        }
+        function closeAddStudentModal() {
+            document.getElementById('addStudentModal').classList.add('hidden');
+            document.getElementById('addStudentModal').classList.remove('flex');
+        }
+        function addNewStudent() {
+            const name = document.getElementById('newStudentName').value.trim();
+            const grade = document.getElementById('newStudentClass').value;
+            const phone = document.getElementById('newStudentPhone').value.trim() || '9647700000000';
+            if (!name) return alert('يرجى إدخال اسم الطالب');
+            students.unshift({ id: Date.now(), name, grade, phone, status: 'present' });
+            localStorage.setItem('schoolStudents', JSON.stringify(students));
+            document.getElementById('newStudentName').value = '';
+            closeAddStudentModal();
+            renderStudents();
+        }
+
+        // Grade Card Logic
+        function getGradeRating(score) {
+            if (score >= 90) return 'امتياز';
+            if (score >= 80) return 'جيد جداً';
+            if (score >= 70) return 'جيد';
+            if (score >= 60) return 'متوسط';
+            if (score >= 50) return 'مقبول';
+            return 'راسب';
+        }
+
+        function updateGradeCard() {
+            document.getElementById('prevStudentName').innerText = document.getElementById('cardStudentName').value || 'اسم الطالب';
+            document.getElementById('prevStudentClass').innerText = document.getElementById('cardStudentClass').value || 'الصف';
+            document.getElementById('prevExamTitle').innerText = document.getElementById('cardExamTitle').value || 'نتائج الامتحانات';
+
+            const subjects = [
+                { name: 'التربية الإسلامية', score: Number(document.getElementById('g_islamic').value) || 0 },
+                { name: 'اللغة العربية', score: Number(document.getElementById('g_arabic').value) || 0 },
+                { name: 'اللغة الإنكليزية', score: Number(document.getElementById('g_english').value) || 0 },
+                { name: 'الرياضيات', score: Number(document.getElementById('g_math').value) || 0 },
+                { name: 'العلوم', score: Number(document.getElementById('g_science').value) || 0 },
+                { name: 'الاجتماعيات', score: Number(document.getElementById('g_social').value) || 0 }
+            ];
+
+            const tbody = document.getElementById('prevGradesBody');
+            tbody.innerHTML = '';
+            let total = 0;
+
+            subjects.forEach(sub => {
+                total += sub.score;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-2 px-4 font-semibold text-gray-800">${sub.name}</td>
+                    <td class="py-2 px-4 text-center font-bold ${sub.score < 50 ? 'text-red-600' : 'text-gray-900'}">${sub.score}</td>
+                    <td class="py-2 px-4 text-center text-xs font-semibold text-gray-600">${getGradeRating(sub.score)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const avg = (total / subjects.length).toFixed(1);
+            document.getElementById('prevTotal').innerText = total;
+            document.getElementById('prevAverage').innerText = avg + '%';
+            document.getElementById('prevRating').innerText = getGradeRating(avg);
+        }
+
+        // Announcements Logic
+        function updateAnnouncement() {
+            document.getElementById('prevAnnTitle').innerText = document.getElementById('annTitle').value;
+            document.getElementById('prevAnnBody').innerText = document.getElementById('annBody').value;
+        }
+
+        function applyTemplate(type) {
+            if (type === 'exam') {
+                document.getElementById('annTitle').value = 'جدول الامتحانات الشهرية';
+                document.getElementById('annBody').value = 'أولياء الأمور الأفاضل.. نرفق لكم أدناه موعد انطلاق الامتحانات الشهرية للمرحلة المتوسطة اعتباراً من يوم الأحد القادم. مع تمنياتنا لطلبتنا الأعزاء بالنجاح والتفوق.';
+            } else if (type === 'meeting') {
+                document.getElementById('annTitle').value = 'دعوة لحضور مجلس الآباء والمدرسين';
+                document.getElementById('annBody').value = 'تتشرف إدارة المدرسة بدعوتكم لحضور اجتماع مجلس أولياء الأمور والمدرسين يوم الخميس القادم الساعة العاشرة صباحاً لمناقشة المستوى العلمي والتربوي للطلبة.';
+            } else if (type === 'holiday') {
+                document.getElementById('annTitle').value = 'تنويه بخصوص عطلة رسمية';
+                document.getElementById('annBody').value = 'نود إعلام طلبتنا الأعزاء وأولياء أمورهم الكرام بأن يوم غد عطلة رسمية استناداً إلى توجيهات وزارة التربية، على أن يُستأنف الدوام الرسمي في اليوم الذي يليه.';
+            }
+            updateAnnouncement();
+        }
+
+        function copyAnnouncementText() {
+            const text = `*${schoolData.name}*\n*${document.getElementById('annTitle').value}*\n\n${document.getElementById('annBody').value}`;
+            navigator.clipboard.writeText(text);
+            alert('تم نسخ نص التبليغ بنجاح!');
+        }
+
+        // Download Card as PNG
+        function downloadElementAsImage(elementId, filename) {
+            const el = document.getElementById(elementId);
+            html2canvas(el, { scale: 2, useCORS: true }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+        // Init
+        applySchoolConfig();
+        renderStudents();
+        updateGradeCard();
+    </script>
+</body>
+</html>
