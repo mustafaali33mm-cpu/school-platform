@@ -1,320 +1,99 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>منصة المتابعة والتواصل المدرسي الذكية</title>
-    <meta name="theme-color" content="#1e3a8a" id="metaThemeColor">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="المنصة المدرسية">
-    <link id="dynamicManifest" rel="manifest" href="">
-    <link id="appleTouchIcon" rel="apple-touch-icon" href="">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #f1f5f9;
-            -webkit-tap-highlight-color: transparent;
-        }
-        :root {
-            --primary-color: #1e3a8a;
-            --primary-light: #dbeafe;
-        }
-        .bg-primary { background-color: var(--primary-color); }
-        .text-primary { color: var(--primary-color); }
-        .border-primary { border-color: var(--primary-color); }
-        .bg-primary-light { background-color: var(--primary-light); }
-        .tab-active {
-            border-bottom: 3px solid var(--primary-color);
-            color: var(--primary-color);
-            font-weight: 800;
-            background-color: #f8fafc;
-        }
-    </style>
-    <script>
-        // PWA Manifest & Service Worker Setup
-        (function initPWA() {
-            const cfg = JSON.parse(localStorage.getItem('sys_school_config') || '{}');
-            const appName = cfg.schoolName || 'المنصة المدرسية الذكية';
-            const color = cfg.primaryColor || '#1e3a8a';
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة المتابعة والتواصل المدرسي</title>
+<meta name="theme-color" content="#1e3a8a" id="themeMeta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="منصة المدرسة">
+<link id="pwaManifestLink" rel="manifest" href="">
+<link id="pwaAppleIcon" rel="apple-touch-icon" href="">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --main-color: #1e3a8a;
+    --main-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+  body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 50px; }
+  button, input, select, textarea { font-family: 'Cairo', sans-serif; }
+  .hidden { display: none !important; }
 
-            const canvas = document.createElement('canvas');
-            canvas.width = 512;
-            canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = color;
-            ctx.beginPath();
-            ctx.roundRect(0, 0, 512, 512, 100);
-            ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 240px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('🏫', 256, 268);
+  .topbar {
+    background: var(--main-color);
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .topbar-title { font-size: 18px; font-weight: 900; margin: 0; }
+  .topbar-sub { font-size: 12px; opacity: 0.9; margin: 2px 0 0; }
+  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-            const iconUrl = canvas.toDataURL('image/png');
-            const appleIcon = document.getElementById('appleTouchIcon');
-            if (appleIcon) appleIcon.href = iconUrl;
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--main-color); color: #fff; }
+  .btn-install { background: #16a34a; color: #fff; }
+  .btn-logout { background: #dc2626; color: #fff; }
+  .btn-light { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+  .btn-danger-soft { background: #fee2e2; color: #b91c1c; padding: 5px 10px; font-size: 12px; }
 
-            const startUrl = window.location.origin + window.location.pathname;
-            const scopeUrl = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+  .tabs-bar {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    overflow-x: auto;
+    padding: 0 10px;
+    gap: 4px;
+    position: sticky;
+    top: 64px;
+    z-index: 40;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    color: var(--main-color);
+    border-bottom-color: var(--main-color);
+    font-weight: 900;
+  }
 
-            const manifest = {
-                name: appName,
-                short_name: appName.slice(0, 20),
-                description: 'منصة المتابعة والتواصل المدرسي الذكية',
-                start_url: startUrl,
-                scope: scopeUrl,
-                display: 'standalone',
-                orientation: 'portrait',
-                background_color: '#f1f5f9',
-                theme_color: color,
-                icons: [
-                    { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-                    { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-                ]
-            };
+  .container { max-width: 1000px; margin: 18px auto; padding: 0 14px; }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 17px; font-weight: 900; color: #0f172a; }
 
-            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-            const manifestLink = document.getElementById('dynamicManifest');
-            if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
-
-            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-                const swCode = `
-                    self.addEventListener('install', e => self.skipWaiting());
-                    self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-                    self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
-                `;
-                const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-            }
-        })();
-    </script>
-</head>
-<body class="text-slate-800 pb-20">
-
-    <!-- ==================== 1. LOGIN SCREEN (PERSISTENT SESSION) ==================== -->
-    <div id="authScreen" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[100] flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-slate-100 my-auto space-y-6">
-            
-            <!-- Header -->
-            <div class="text-center space-y-2">
-                <div class="w-16 h-16 mx-auto rounded-2xl bg-primary text-white flex items-center justify-center text-3xl shadow-lg">
-                    🏫
-                </div>
-                <h2 class="text-xl md:text-2xl font-black text-slate-900 auth-school-name">ثانوية دار المعارف الأهلية</h2>
-                <p class="text-xs text-slate-500 font-semibold">بوابة الدخول الموحدة — الإدارة والمدرسين والطلبة</p>
-            </div>
-
-            <!-- Step 1: Choose Role -->
-            <div id="roleSelectStep" class="space-y-3">
-                <p class="text-xs font-bold text-slate-500 text-center">اختر صفة الدخول للمتابعة</p>
-                
-                <button onclick="openLoginForm('student')" class="w-full p-4 rounded-2xl border-2 border-slate-100 hover:border-blue-600 hover:bg-blue-50/60 transition flex items-center justify-between text-right group">
-                    <div class="flex items-center gap-3.5">
-                        <span class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl">🎓</span>
-                        <div>
-                            <h3 class="font-extrabold text-slate-900 group-hover:text-blue-700">التسجيل كطالب</h3>
-                            <p class="text-xs text-slate-500">الواجبات، الامتحانات، الدرجات، الجدول، التبليغات</p>
-                        </div>
-                    </div>
-                    <span class="text-slate-400 group-hover:text-blue-600 font-bold text-lg">←</span>
-                </button>
-
-                <button onclick="openLoginForm('teacher')" class="w-full p-4 rounded-2xl border-2 border-slate-100 hover:border-emerald-600 hover:bg-emerald-50/60 transition flex items-center justify-between text-right group">
-                    <div class="flex items-center gap-3.5">
-                        <span class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">👨‍🏫</span>
-                        <div>
-                            <h3 class="font-extrabold text-slate-900 group-hover:text-emerald-700">تسجيل كمدرس</h3>
-                            <p class="text-xs text-slate-500">نشر الواجبات، الدرجات، ومتابعة تبليغات الإدارة</p>
-                        </div>
-                    </div>
-                    <span class="text-slate-400 group-hover:text-emerald-600 font-bold text-lg">←</span>
-                </button>
-
-                <button onclick="openLoginForm('admin')" class="w-full p-4 rounded-2xl border-2 border-slate-100 hover:border-amber-600 hover:bg-amber-50/60 transition flex items-center justify-between text-right group">
-                    <div class="flex items-center gap-3.5">
-                        <span class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">🛡️</span>
-                        <div>
-                            <h3 class="font-extrabold text-slate-900 group-hover:text-amber-700">التسجيل كإدارة</h3>
-                            <p class="text-xs text-slate-500">مدير المدرسة • معاون • مالك المدرسة • مدير النظام</p>
-                        </div>
-                    </div>
-                    <span class="text-slate-400 group-hover:text-amber-600 font-bold text-lg">←</span>
-                </button>
-            </div>
-
-            <!-- Step 2: Login Credentials Form -->
-            <form id="loginCredentialsForm" onsubmit="handleLoginSubmit(event)" class="hidden space-y-4">
-                <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
-                    <span id="selectedRoleBadge" class="text-xs font-extrabold text-primary">الدخول: طالب</span>
-                    <button type="button" onclick="backToRoleSelect()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">تغيير القسم</button>
-                </div>
-
-                <!-- Admin Sub-Role Selector -->
-                <div id="adminSubRoleBox" class="hidden">
-                    <label class="block text-xs font-bold text-slate-700 mb-1">الصفة الإدارية</label>
-                    <select id="loginAdminSubRole" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-white focus:outline-none focus:border-primary">
-                        <option value="sysadmin">مدير النظام (صلاحية التحكم الكاملة)</option>
-                        <option value="principal">مدير المدرسة</option>
-                        <option value="vice_principal">معاون المدرسة</option>
-                        <option value="owner">مالك المدرسة</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">رمز المدرسة الخاص</label>
-                    <input type="text" id="loginSchoolCode" required placeholder="أدخل رمز المدرسة" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-center tracking-widest focus:outline-none focus:border-primary">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
-                    <input type="tel" id="loginPhone" required placeholder="07700000000" dir="ltr" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-center focus:outline-none focus:border-primary">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور</label>
-                    <input type="password" id="loginPassword" required placeholder="••••••••" dir="ltr" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-center focus:outline-none focus:border-primary">
-                </div>
-
-                <div id="loginErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 p-3 rounded-xl text-center"></div>
-
-                <button type="submit" class="w-full bg-primary hover:opacity-95 text-white font-extrabold py-3.5 rounded-2xl shadow-lg transition">
-                    تسجيل الدخول والبقاء متصلاً
-                </button>
-            </form>
-
-            <!-- Install Button on Login Screen -->
-            <div class="pt-2 border-t border-slate-100 text-center">
-                <button type="button" onclick="triggerDirectInstall()" class="inline-flex items-center justify-center gap-2 text-xs font-extrabold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-xl transition w-full">
-                    <span>📲</span>
-                    <span>تثبيت المنصة مباشرة على الشاشة الرئيسية</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== DIRECT INSTALL HELPER MODAL (FOR BROWSERS WITHOUT NATIVE PROMPT) ==================== -->
-    <div id="installGuideModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[120] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl shadow">📲</div>
-            <h3 class="text-lg font-black text-slate-900">تثبيت المنصة على الشاشة الرئيسية</h3>
-            <p id="installGuideText" class="text-xs text-slate-600 leading-relaxed text-right bg-slate-50 p-3.5 rounded-2xl border border-slate-200"></p>
-            <button onclick="closeInstallGuide()" class="w-full bg-primary text-white font-bold py-3 rounded-2xl text-sm">حسناً، فهمت</button>
-        </div>
-    </div>
-
-    <!-- ==================== MAIN APP SHELL ==================== -->
-    <div id="mainAppShell" class="hidden">
-        
-        <!-- Top Header -->
-        <header class="bg-primary text-white shadow-lg sticky top-0 z-40">
-            <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-2xl border border-white/25">🏫</div>
-                    <div>
-                        <h1 class="text-lg md:text-xl font-black leading-tight" id="topSchoolName">ثانوية دار المعارف الأهلية</h1>
-                        <p class="text-[11px] md:text-xs text-white/80" id="topUserWelcome">مرحباً بك</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="topInstallBtn" onclick="triggerDirectInstall()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-xl text-xs font-extrabold shadow-sm transition">
-                        📲 تثبيت
-                    </button>
-                    <button onclick="logoutUser()" class="bg-red-500/90 hover:bg-red-600 text-white px-3 py-2 rounded-xl text-xs font-extrabold shadow-sm transition">
-                        🚪 تسجيل الخروج
-                    </button>
-                </div>
-            </div>
-
-            <!-- Dynamic Role Navigation Bar -->
-            <nav class="bg-white text-slate-700 border-b border-slate-200 overflow-x-auto">
-                <div id="roleNavTabs" class="max-w-6xl mx-auto px-3 flex gap-1 whitespace-nowrap">
-                    <!-- Tabs injected dynamically based on role -->
-                </div>
-            </nav>
-        </header>
-
-        <!-- Main Content Area -->
-        <main class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
-
-            <!-- SECTION: HOMEWORK (واجبات الصفوف) -->
-            <section id="sec-homework" class="hidden space-y-6">
-                <!-- Publisher Form (Admin & Teacher Only) -->
-                <div id="homeworkFormBox" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
-                    <h2 class="text-lg font-black text-slate-900">📚 نشر واجب دراسي جديد للصفوف</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">الصف والشعبة</label>
-                            <select id="hwGrade" class="w-full border rounded-xl px-3 py-2.5 text-sm font-bold bg-slate-50">
-                                <option value="الأول المتوسط">الأول المتوسط</option>
-                                <option value="الثاني المتوسط">الثاني المتوسط</option>
-                                <option value="الثالث المتوسط">الثالث المتوسط</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">المادة الدراسية</label>
-                            <input type="text" id="hwSubject" placeholder="مثال: الرياضيات / اللغة العربية" class="w-full border rounded-xl px-3 py-2.5 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ التسليم</label>
-                            <input type="text" id="hwDueDate" placeholder="مثال: غداً الأحد" class="w-full border rounded-xl px-3 py-2.5 text-sm">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">تفاصيل الواجب البيتي</label>
-                        <textarea id="hwDetails" rows="3" placeholder="اكتب تفاصيل الواجب والتمارين المطلوبة..." class="w-full border rounded-xl px-3.5 py-2.5 text-sm"></textarea>
-                    </div>
-                    <button onclick="addHomework()" class="bg-primary text-white font-extrabold px-6 py-3 rounded-xl text-sm shadow hover:opacity-95 transition">
-                        ✅ نشر الواجب للطلبة
-                    </button>
-                </div>
-
-                <!-- Homework List -->
-                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
-                    <div class="flex items-center justify-between flex-wrap gap-2">
-                        <h3 class="text-lg font-black text-slate-900">📋 قائمة واجبات الصفوف المنشورة</h3>
-                        <select id="filterHwGrade" onchange="renderHomework()" class="border rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-50">
-                            <option value="all">كل الصفوف</option>
-                            <option value="الأول المتوسط">الأول المتوسط</option>
-                            <option value="الثاني المتوسط">الثاني المتوسط</option>
-                            <option value="الثالث المتوسط">الثالث المتوسط</option>
-                        </select>
-                    </div>
-                    <div id="homeworkListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-                </div>
-            </section>
-
-            <!-- SECTION: STUDENT ANNOUNCEMENTS (نشر تبليغات للطلاب / تبليغات الإدارة) -->
-            <section id="sec-student_announcements" class="hidden space-y-6">
-                <!-- Publisher Form (Admin Only) -->
-                <div id="studentAnnFormBox" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
-                    <h2 class="text-lg font-black text-slate-900">📢 نشر تبليغ رسمي للطلاب وأولياء الأمور</h2>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">عنوان التبليغ</label>
-                        <input type="text" id="stAnnTitle" placeholder="مثال: جدول الامتحانات الشهرية أو عطلة رسمية" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">نص التبليغ الإداري</label>
-                        <textarea id="stAnnBody" rows="4" placeholder="اكتب نص التبليغ الموجه للطلبة..." class="w-full border rounded-xl px-3.5 py-2.5 text-sm"></textarea>
-                    </div>
-                    <button onclick="addAnnouncement('students')" class="bg-primary text-white font-extrabold px-6 py-3 rounded-xl text-sm shadow hover:opacity-95 transition">
-                        📤 نشر التبليغ للطلاب
-                    </button>
-                </div>
-
-                <!-- Announcements Feed -->
-                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
-                    <h3 class="text-lg font-black text-slate-900">📌 تبليغات الإدارة الموجهة للطلبة</h3>
-                    <div id="studentAnnList" class="space-y-3"></div>
-                </div>
-            </section>
-
-            <!-- SECTION: TEACHER ANNOUNCEMENTS (نشر تبليغات للمدرسين) -->
-            <section id="sec-teacher_announcements" class="hidden space-y-6">
-                <!-- Publisher Form (Admin Only) -->
-                <div id="teacherAnnFormBox" class=
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 
