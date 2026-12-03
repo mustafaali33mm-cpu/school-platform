@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة إدارة المدرسة — المنصة التعليمية</title>
+<meta name="theme-color" content="#0f5132" id="themeMeta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="لوحة المدرسة">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0f4c31;
+    --forest-dark: #093320;
+    --forest-mid: #166542;
+    --sage-bg: #f4f7f5;
+    --card-bg: #ffffff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --border: #e5ece8;
+    --soft-green: #e7f3ec;
+    --soft-blue: #e8f1fb;
+    --soft-gold: #fbf3dc;
+    --soft-rose: #fbe9e9;
+    --soft-purple: #f1ecfb;
+  }
+
+  * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+  body {
+    margin: 0;
+    background: var(--sage-bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+  button, input, select, textarea { font-family: 'Cairo', sans-serif; }
+  .hidden { display: none !important; }
+
+  /* Top Header */
+  .top-header {
+    background: var(--sage-bg);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    border-bottom: 1px solid rgba(15, 76, 49, 0.08);
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .bell-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #4b5563;
+    font-size: 19px;
+    cursor: pointer;
+    position: relative;
+  }
+  .bell-dot {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #dc2626;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .greeting-wrap { text-align: left; }
+  .greeting-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .greeting-date {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .hamburger-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: none;
+    background: #e5efe9;
+    color: var(--forest);
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Slide-out Drawer (Matches Screenshot 1, 2, 3) */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 24, 15, 0.55);
+    z-index: 120;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .drawer-panel {
+    width: 86%;
+    max-width: 370px;
+    height: 100%;
+    background: var(--forest);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -8px 0 30px rgba(0,0,0,0.25);
+  }
+  .drawer-head {
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .drawer-school-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .drawer-role-pill {
+    display: inline-block;
+    margin-top: 4px;
+    background: rgba(255,255,255,0.14);
+    color: #e2f1e8;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .drawer-logo-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 11px;
+    text-align: center;
+    padding: 4px;
+    flex-shrink: 0;
+  }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 14px;
+  }
+  .drawer-section-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.65);
+    margin: 14px 4px 8px;
+  }
+  .drawer-nav-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #f3f7f5;
+    padding: 10px 12px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    margin-bottom: 6px;
+    text-align: right;
+  }
+  .drawer-nav-item.active {
+    background: #ffffff;
+    color: var(--forest-dark);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+  }
+  .drawer-nav-item.highlight-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+  .drawer-nav-texts { flex: 1; }
+  .drawer-nav-ar {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .drawer-nav-en {
+    font-size: 11px;
+    opacity: 0.72;
+    font-weight: 600;
+  }
+  .drawer-icon-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .drawer-footer {
+    background: var(--forest-dark);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .logout-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  /* Main Container & Hero Banner (Matches Screenshot 6) */
+  .page-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 10px 14px 30px;
+  }
+  .hero-banner {
+    background: linear-gradient(145deg, var(--forest) 0%, var(--forest-mid) 100%);
+    color: #fff;
+    border-radius: 26px;
+    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(15, 76, 49, 0.18);
+    margin-bottom: 16px;
+  }
+  .hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    pointer-events: none;
+  }
+  .hero-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 900;
+  }
+  .hero-sub {
+    font-size: 13px;
+    opacity: 0.88;
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-btn-white {
+    background: #fff;
+    color: var(--forest-dark);
+    border: none;
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hero-btn-glass {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* 2x2 Stat Cards (Matches Screenshot 6) */
+  .stats-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 16px;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,0.06); }
+  .stat-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .stat-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: #374151;
+  }
+
+  /* Accounting Callout Card (Matches Screenshot 5 & 6) */
+  .accounting-card {
+    background: #f0f6f2;
+    border: 1px solid #cce0d4;
+    border-radius: 24px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .acc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .acc-title { margin: 0 0 4px; font-size: 18px; font-weight: 900; color: var(--ink); }
+  .acc-desc { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .acc-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #d8ebe0;
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .acc-cta-btn {
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    background: var(--forest);
+    color: #fff;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* Section Heading + 2-Column Feature Tiles (Matches Screenshot 4 & 5) */
+  .section-heading-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 18px 2px 12px;
+  }
+  .section-heading-ar {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .section-heading-en {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .feature-tile {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.14s ease;
+  }
+  .feature-tile:hover { transform: translateY(-2px); border-color: #b8d3c4; }
+  .tile-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .tile-title-ar {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .tile-title-en {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* Sub-View Panels & Forms */
+  .sub-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .sub-panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eef2f0;
+  }
+  .sub-panel-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .btn-back-dash {
+    background: #eef4f0;
+    color: var(--forest);
+    border: none;
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; font-weight: 800; color: #374151; margin-bottom: 5px; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1dbd5;
+    border-radius: 12px;
+    font-size: 14px;
+    background: #fff;
+  }
+  .btn-primary {
+    background: var(--forest);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-danger-sm {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .list-card {
+    background: #f8faf9;
+    border: 1px solid #e4ece7;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 8px; text-align: right; border-bottom: 1px solid #e5ece8; }
+  th { background: #f4f7f5; font-weight: 800; }
+
+  /* Login Overlay */
+  .login-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 51, 32, 0.94);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .login-card {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .role-btn {
+    width: 100%;
+    background: #f4f7f5;
+    border: 2px solid #e2ebe6;
+    border-radius: 16px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: right;
+  }
+  .role-btn:hover { border-color: var(--forest); background: var(--soft-green); }
+  .err-box {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Login Modal -->
+<div id="loginScreen" class="login-overlay">
+  <div class="login-card">
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:56px; height:56px; border-radius:16px; background:var(--soft-green); color:var(--forest); display:flex; align-items:center; justify-content:center; font-size:28px; margin:0 auto 8px;">🏫</div>
+      <h2 id="loginSchoolName" style="margin:0; font-size:19px; font-weight:900;">دار المعارف الاهلية للبنين</h2>
+      <div style="font-size:12px; color:var(--muted);">من أنت؟ — اختر نوع الحساب للدخول</div>
+    </div>
+
+    <div id="roleStep">
+      <button type="button" class="role-btn" onclick="selectLoginRole('student')">
+        <span>🎓 طالب — Student</span>
+        <span>←</span>
+      </button>
+      <button type="button" class="role-btn" onclick="selectLoginRole('parent')">
+        <span>👨‍👩‍👦 ولي أمر — Parent</span>
+        <span>←</span>
+      </button>
+      <button type="button" class="role-btn" onclick="selectLoginRole('teacher')">
+        <span>👨‍🏫 معلم — Teacher</span>
+        <span>←</span>
+      </button>
+      <button type="button" class="role-btn" onclick="selectLoginRole('admin')">
+        <span>🛡️ إدارة المدرسة — Administration</span>
+        <span>←</span>
+      </button>
+    </div>
+
+    <form id="credStep" class="hidden" onsubmit="handleLogin(event)">
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#f4f7f5; padding:8px 12px; border-radius:12px; margin-bottom:12px;">
+        <span id="chosenRoleLabel" style="font-size:13px; font-weight:900; color:var(--forest);"></span>
+        <button type="button" class="btn-back-dash" onclick="backToRoleStep()">رجوع</button>
+      </div>
+      <div class="field">
+        <label>رمز المدرسة الخاص</label>
+        <input type="text" id="loginCode" required placeholder="2026" style="text-align:center; font-weight:800;">
+      </div>
+      <div class="field">
+        <label>رقم الهاتف</label>
+        <input type="tel" id="loginPhone" required placeholder="07700000000" dir="ltr" style="text-align:center; font-weight:700;">
+      </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input type="password" id="loginPass" required placeholder="••••••••" dir="ltr" style="text-align:center; font-weight:700;">
+      </div>
+      <div id="loginErr" class="err-box hidden"></div>
+      <button type="submit" class="btn-primary" style="width:100%; padding:12px; font-size:15px;">دخول إلى المنصة</button>
+    </form>
+  </div>
+</div>
+
+<!-- Slide-out Navigation Drawer -->
+<div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="closeDrawerOnBackdrop(event)">
+  <aside class="drawer-panel" onclick="event.stopPropagation()">
+    <div class="drawer-head">
+      <div>
+        <h3 id="drawerSchoolName" class="drawer-school-title">دار المعارف الاهلية للبنين</h3>
+        <span id="drawerRoleBadge" class="drawer-role-pill">الإدارة</span>
+      </div>
+      <div class="drawer-logo-box">مؤسسة<br>المعارف</div>
+    </div>
+
+    <div id="drawerNavList" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <button type="button" class="logout-icon-btn" title="تسجيل الخروج" onclick="logoutUser()">↪</button>
+      <div style="text-align:right;">
+        <div id="drawerUserName" style="font-size:14px; font-weight:900;">Mustafa Ali</div>
+        <div id="drawerUserRoleSub" style="font-size:11px; opacity:0.75;">مدير النظام</div>
+      </div>
+      <div class="avatar-circle" id="drawerAvatarLetter" style="background:#ffffff; color:var(--forest); width:36px; height:36px; font-size:14px;">M</div>
+    </div>
+  </aside>
+</div>
+
+<!-- Main App -->
+<div id="appShell" class="hidden">
+  <header class="top-header">
+    <div class="header-left">
+      <div id="topAvatar" class="avatar-circle" onclick="openView('settings')">M</div>
+      <button type="button" class="bell-btn" onclick="openView('notices')" title="التبليغات">
+        🔔
+        <span class="bell-dot"></span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <div class="greeting-wrap">
+        <h1 id="topGreeting" class="greeting-title">صباح الخير Mustafa</h1>
+        <div id="topDateText" class="greeting-date">Friday, December 4</div>
+      </div>
+      <button type="button" class="hamburger-btn" onclick="openDrawer()" aria-label="القائمة">☰</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- DASHBOARD VIEW -->
+    <div id="view-dashboard">
+      <section class="hero-banner">
+        <div class="hero-pill">لوحة الإدارة</div>
+        <h2 id="heroSchoolTitle" class="hero-title">دار المعارف الاهلية للبنين</h2>
+        <div id="heroDateSub" class="hero-sub">Friday, December 4</div>
+        <div class="hero-actions">
+          <button type="button" class="hero-btn-white" onclick="openView('accounts')">
+            <span>👤+</span>
+            <span>الحسابات</span>
+          </button>
+          <button type="button" class="hero-btn-glass" onclick="openView('search')">
+            <span>🔍</span>
+            <span>البحث العام</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="stats-2x2">
+        <div class="stat-card" onclick="openView('accounts')">
+          <div class="stat-icon-box" style="background:var(--soft-green); color:var(--forest);">🎓</div>
+          <div id="statStudentsCount" class="stat-num" style="color:var(--forest);">243</div>
+          <div class="stat-bottom">
+            <span>الطلاب</span>
+            <span>←</span>
+          </div>
+        </div>
+
+        <div class="stat-card" onclick="openView('accounts')">
+          <div class="stat-icon-box" style="background:var(--soft-gold); color:#9a6b00;">👨‍🏫</div>
+          <div id="statTeachersCount" class="stat-num" style="color:#9a6b00;">31</div>
+          <div class="stat-bottom">
+            <span>المعلمون</span>
+            <span>←</span>
+          </div>
+        </div>
+
+        <div class="stat-card" onclick="openView('classes')">
+          <div class="stat-icon-box" style="background:var(--soft-purple); color:#5b21b6;">👥</div>
+          <div id="statClassesCount" class="stat-num" style="color:#5b21b6;">9</div>
+          <div class="stat-bottom">
+            <span>الصفوف</span>
+            <span>←</span>
+          </div>
+        </div>
+
+        <div class="stat-card" onclick="openView('accounts')">
+          <div class="stat-icon-box" style="background:var(--soft-blue); color:#1d4ed8;">👨‍👩‍👦</div>
+          <div id="statParentsCount" class="stat-num" style="color:#1d4ed8;">0</div>
+          <div class="stat-bottom">
+            <span>أولياء الأمور</span>
+            <span>←</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="accounting-card">
+        <div class="acc-top">
+          <div>
+            <h3 class="acc-title">نظام المحاسبة</h3>
+            <p class="acc-desc">إدارة خطط الأقساط والدفعات والتحليلات المالية</p>
+          </div>
+          <div class="acc-icon-box">💳</div>
+        </div>
+        <button type="button" class="acc-cta-btn" onclick="openView('accounting')">الانتقال إلى المحاسبة ←</button>
+      </section>
+
+      <div class="section-heading-row">
+        <span class="section-heading-ar">إدارة المدرسة</span>
+        <span class="section-heading-en">Manage your school</span>
+      </div>
+      <div class="tiles-grid">
+        <div class="feature-tile" onclick="openView('accounts')">
+          <div class="tile-icon" style="background:var(--soft-blue); color:#1d4ed8;">👤⚙</div>
+          <div class="tile-title-ar">الحسابات</div>
+          <div class="tile-title-en">Students · Teachers · Parents</div>
+        </div>
+
+        <div class="feature-tile" onclick="openView('search')">
+          <div class="tile-icon" style="background:var(--soft-blue); color:#0284c7;">🔍</div>
+          <div class="tile-title-ar">البحث العام</div>
+          <div class="tile-title-en">Students · Subjects · Activities</div>
+        </div>
+
+        <div class="feature-tile" onclick="openView('general_subjects')">
+          <div class="tile-icon" style="background:var(--soft-green); color:var(--forest);">📚</div>
+          <div class="tile-title-ar">مواد جميع الصفوف</div>
+          <div class="tile-title-en">General subject catalog</div>
+        </div>
+
+        <div class="feature-tile" onclick="openView('classes')">
+          <div class="tile-icon" style="background:var(--soft-green); color:#15803d;">👥</div>
+          <div class="tile-title-ar">الصفوف</div>
+          <div class="tile-title-en">Assign students to grades</div>
+        </div>
+
+        <div class="feature-tile" onclick="openView('schedules')">
+          <div class="tile-icon" style="background:var(--soft-blue); color:#2563eb;">🗓️</div>
+          <div class="tile-title-ar">الجداول</div>
+          <div class="tile-title-en">Weekly schedules per grade</div>
+        </div>
+
+        <div class="feature-tile" onclick="openView('grade_subjects')">
+          <div class="tile-icon" style="background:var(--soft-gold); color:#a16207;">📖</div>
+          <div class="tile-title-ar">مواد الصفوف</div>
+          <div class="tile-title-en">Assign subjects to grades</div>
+        </div>
+
+        <div class="feature-tile" onclick="openView('news')">
+          <div class="tile-icon" style="background:var(--soft-rose); color:#be123c;">📣</div>
+          <div class="tile-title-ar">الأخبار</div>
+          <div class="tile-title-en">School & general news</div>
+        </div>
+
+        <div class="feature-tile" onclick="openView('audit_log')">
+          <div class="tile-icon" style="background:#eef2f0; color:#374151;">📋</div>
+          <div class="tile-title-ar">سجل التدقيق</div>
+          <div class="tile-title-en">Recent admin activity</div>
+        </div>
+
+        <div class="feature-tile" onclick="openView('chats')">
+          <div class="tile-icon" style="background:var(--soft-blue); color:#1e40af;">💬</div>
+          <div class="tile-title-ar">المحادثات</div>
+          <div class="tile-title-en">Parent · Teacher chats</div>
+        </div>
+
+        <div class="feature-tile" onclick="openView('notices')">
+          <div class="tile-icon" style="background:var(--soft-green); color:var(--forest);">🔔</div>
+          <div class="tile-title-ar">تبليغات الإدارة</div>
+          <div class="tile-title-en">Teacher-only notices</div>
+        </div>
+
+        <div class="feature-tile" style="grid-column: span 2;" onclick="openView('chat_reports')">
+          <div class="tile-icon" style="background:var(--soft-rose); color:#b91c1c;">🚩</div>
+          <div class="tile-title-ar">بلاغات المحادثات</div>
+          <div class="tile-title-en">Chat moderation & reports</div>
+        </div>
+      </div>
+
+      <div class="section-heading-row">
+        <span class="section-heading-ar">المتابعة اليومية والقبول والنقل</span>
+        <span class="section-heading-en">Admissions · Attendance · Academics · Transport</span>
+      </div>
+      <div class="tiles-grid">
+        <div class="feature-tile" onclick="openView('admission')">
+          <div class="tile-icon" style="background:var(--soft-green); color:var(--forest);">✅</div>
+          <div class="tile-title-ar">قبول الطالب</div>
+          <div class="tile-title-en">Student Admission</div>
+        </div>
+        <div class="feature-tile" onclick="openView('medical')">
+          <div class="tile-icon" style="background:var(--soft-rose); color:#dc2626;">🩺</div>
+          <div class="tile-title-ar">الفحص الطبي</div>
+          <div class="tile-title-en">Medical Examination</div>
+        </div>
+        <div class="feature-tile" onclick="openView('student_attendance')">
+          <div class="tile-icon" style="background:var(--soft-green); color:var(--forest);">🖐️</div>
+          <div class="tile-title-ar">حضور الطلاب</div>
+          <div class="tile-title-en">Student Attendance</div>
+        </div>
+        <div class="feature-tile" onclick="openView('staff_attendance')">
+          <div class="tile-icon" style="background:var(--soft-blue); color:#1d4ed8;">🪪</div>
+          <div class="tile-title-ar">حضور الموظفين</div>
+          <div class="tile-title-en">Staff Attendance</div>
+        </div>
+        <div class="feature-tile" onclick="openView('exams')">
+          <div class="tile-icon" style="background:var(--soft-rose); color:#be123c;">📝</div>
+          <div class="tile-title-ar">امتحانات الصفوف</div>
+          <div class="tile-title-en">Class Exams</div>
+        </div>
+        <div class="feature-tile" onclick="openView('homework')">
+          <div class="tile-icon" style="background:var(--soft-green); color:#15803d;">📋</div>
+          <div class="tile-title-ar">واجبات الصفوف</div>
+          <div class="tile-title-en">Class Homework</div>
+        </div>
+        <div class="feature-tile" style="grid-column: span 2;" onclick="openView('buses')">
+          <div class="tile-icon" style="background:var(--soft-gold); color:#9a6b00;">🚌</div>
+          <div class="tile-title-ar">الحافلات</div>
+          <div class="tile-title-en">School Buses & Routes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC SUB-VIEWS -->
+    <section id="view-accounting" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">💳 نظام المحاسبة والأقساط</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="list-card">
+          <div style="font-size:12px; color:var(--muted);">إجمالي الأقساط المسجلة</div>
+          <div id="accTotalAmount" style="font-size:20px; font-weight:900; color:var(--forest);">0 د.ع</div>
+        </div>
+        <div class="list-card">
+          <div style="font-size:12px; color:var(--muted);">المدفوع</div>
+          <div id="accPaidAmount" style="font-size:20px; font-weight:900; color:#15803d;">0 د.ع</div>
+        </div>
+        <div class="list-card">
+          <div style="font-size:12px; color:var(--muted);">المتبقي</div>
+          <div id="accDueAmount" style="font-size:20px; font-weight:900; color:#b91c1c;">0 د.ع</div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>اسم الطالب</label><input id="accStudentInput" placeholder="اسم الطالب"></div>
+        <div class="field"><label>القسط الكلي</label><input type="number" id="accTotalInput" placeholder="1500000"></div>
+        <div class="field"><label>المبلغ المدفوع</label><input type="number" id="accPaidInput" placeholder="500000"></div>
+      </div>
+      <button class="btn-primary" onclick="addPaymentRecord()">إضافة سجل مالي</button>
+      <div style="overflow-x:auto; margin-top:14px;">
+        <table>
+          <thead><tr><th>الطالب</th><th>القسط الكلي</th><th>المدفوع</th><th>المتبقي</th><th>حذف</th></tr></thead>
+          <tbody id="accTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-accounts" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">👤 الحسابات (الطلاب · المعلمون · أولياء الأمور · الإدارة)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>نوع الحساب</label>
+          <select id="newAccRole">
+            <option value="student">طالب (Student)</option>
+            <option value="parent">ولي أمر (Parent)</option>
+            <option value="teacher">معلم (Teacher)</option>
+            <option value="admin">إدارة المدرسة (Administration)</option>
+          </select>
+        </div>
+        <div class="field"><label>الاسم الكامل</label><input id="newAccName" placeholder="الاسم"></div>
+        <div class="field"><label>الصف / المادة / الصفة</label><input id="newAccExtra" placeholder="مثال: الثاني المتوسط - أ"></div>
+        <div class="field"><label>رقم الهاتف</label><input id="newAccPhone" placeholder="07700000000" dir="ltr"></div>
+        <div class="field"><label>كلمة المرور</label><input id="newAccPass" placeholder="123456" dir="ltr"></div>
+      </div>
+      <button class="btn-primary" onclick="addAccountRecord()">إنشاء الحساب</button>
+      <div style="overflow-x:auto; margin-top:14px;">
+        <table>
+          <thead><tr><th>الاسم</th><th>النوع</th><th>التفاصيل</th><th>الهاتف</th><th>حذف</th></tr></thead>
+          <tbody id="accountsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-search" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">🔍 البحث العام</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="field">
+        <input id="globalSearchQuery" oninput="runGlobalSearch()" placeholder="ابحث باسم طالب، صف، مادة، واجب، أو حافلة...">
+      </div>
+      <div id="globalSearchResults"></div>
+    </section>
+
+    <section id="view-admission" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">✅ قبول الطالب (Student Admission)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>اسم الطالب المتقدم</label><input id="admName" placeholder="الاسم الثلاثي"></div>
+        <div class="field"><label>الصف المطلوب</label><input id="admGrade" placeholder="الأول المتوسط"></div>
+        <div class="field"><label>هاتف ولي الأمر</label><input id="admPhone" placeholder="07700000000" dir="ltr"></div>
+      </div>
+      <button class="btn-primary" onclick="addAdmission()">تسجيل طلب قبول</button>
+      <div id="admissionList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-medical" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">🩺 الفحص الطبي (Medical Examination)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>اسم الطالب</label><input id="medStudent" placeholder="اسم الطالب"></div>
+        <div class="field"><label>فصيلة الدم / ملاحظة طبية</label><input id="medNote" placeholder="O+ / سليم"></div>
+        <div class="field"><label>الحالة</label><select id="medStatus"><option>لائق صحياً</option><option>متابعة طبية</option></select></div>
+      </div>
+      <button class="btn-primary" onclick="addMedical()">حفظ الفحص الطبي</button>
+      <div id="medicalList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-classes" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">👥 الصفوف (Classes)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>اسم الصف والشعبة</label><input id="clsName" placeholder="مثال: الثالث المتوسط - ب"></div>
+        <div class="field"><label>عدد الطلاب المخصصين</label><input type="number" id="clsCount" placeholder="28"></div>
+      </div>
+      <button class="btn-primary" onclick="addClassItem()">إضافة صف</button>
+      <div id="classesList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-student_attendance" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">🖐️ حضور الطلاب (Student Attendance)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>اسم الطالب</label><input id="attStName" placeholder="اسم الطالب"></div>
+        <div class="field"><label>الصف</label><input id="attStGrade" placeholder="الثاني المتوسط"></div>
+        <div class="field"><label>الحالة</label><select id="attStState"><option>حاضر</option><option>غائب</option><option>متأخر</option></select></div>
+      </div>
+      <button class="btn-primary" onclick="addAttendance('students')">تسجيل حضور طالب</button>
+      <div id="stAttList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-staff_attendance" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">🪪 حضور الموظفين (Staff Attendance)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>اسم الموظف / المعلم</label><input id="attSfName" placeholder="الاسم"></div>
+        <div class="field"><label>العنوان الوظيفي</label><input id="attSfRole" placeholder="معلم رياضيات"></div>
+        <div class="field"><label>الحالة</label><select id="attSfState"><option>حاضر</option><option>إجازة</option><option>غائب</option></select></div>
+      </div>
+      <button class="btn-primary" onclick="addAttendance('staff')">تسجيل حضور موظف</button>
+      <div id="sfAttList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-general_subjects" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">📚 مواد جميع الصفوف (General Subjects)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>اسم المادة</label><input id="genSubName" placeholder="الفيزياء"></div>
+        <div class="field"><label>المرحلة</label><input id="genSubStage" placeholder="المتوسطة"></div>
+      </div>
+      <button class="btn-primary" onclick="addGeneralSubject()">إضافة مادة عامة</button>
+      <div id="genSubList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-grade_subjects" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">📖 مواد الصفوف (Grade Subjects)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>الصف</label><input id="grSubClass" placeholder="الأول المتوسط"></div>
+        <div class="field"><label>المادة</label><input id="grSubTitle" placeholder="اللغة العربية"></div>
+        <div class="field"><label>المعلم المسؤول</label><input id="grSubTeacher" placeholder="اسم المعلم"></div>
+      </div>
+      <button class="btn-primary" onclick="addGradeSubject()">تخصيص مادة للصف</button>
+      <div id="gradeSubList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-schedules" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">🗓️ الجداول الأسبوعية (Schedules)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>الصف</label><input id="schGrade" placeholder="الثاني المتوسط"></div>
+        <div class="field"><label>اليوم</label><input id="schDay" placeholder="الأحد"></div>
+        <div class="field"><label>الحصص / الدروس</label><input id="schLessons" placeholder="رياضيات - علوم - إنجليزي"></div>
+      </div>
+      <button class="btn-primary" onclick="addScheduleRow()">إضافة جدول</button>
+      <div id="schedulesList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-exams" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">📝 امتحانات الصفوف (Class Exams)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>الصف</label><input id="exGrade" placeholder="الثالث المتوسط"></div>
+        <div class="field"><label>المادة</label><input id="exSubject" placeholder="الكيمياء"></div>
+        <div class="field"><label>الموعد / النوع</label><input id="exDate" placeholder="الثلاثاء - شهر أول"></div>
+      </div>
+      <button class="btn-primary" onclick="addExamItem()">إضافة امتحان</button>
+      <div id="examsList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-homework" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">📋 واجبات الصفوف (Class Homework)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>الصف</label><input id="hwGrade" placeholder="الأول المتوسط"></div>
+        <div class="field"><label>المادة</label><input id="hwSub" placeholder="الرياضيات"></div>
+        <div class="field"><label>التسليم</label><input id="hwDue" placeholder="غداً"></div>
+      </div>
+      <div class="field"><label>تفاصيل الواجب</label><textarea id="hwDesc" rows="2" placeholder="اكتب الواجب المطلوب..."></textarea></div>
+      <button class="btn-primary" onclick="addHomeworkItem()">نشر الواجب</button>
+      <div id="homeworkList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-buses" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">🚌 الحافلات (School Buses)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>رقم / اسم الحافلة</label><input id="busCode" placeholder="حافلة 01"></div>
+        <div class="field"><label>خط السير</label><input id="busRoute" placeholder="حي الموظفين - المحمودية"></div>
+        <div class="field"><label>السائق والهاتف</label><input id="busDriver" placeholder="أبو علي - 0770..."></div>
+      </div>
+      <button class="btn-primary" onclick="addBusItem()">إضافة حافلة</button>
+      <div id="busesList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-news" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">📣 الأخبار (School News)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="field"><label>عنوان الخبر</label><input id="newsTitle" placeholder="عنوان الخبر المدرسي"></div>
+      <div class="field"><label>تفاصيل الخبر</label><textarea id="newsBody" rows="3" placeholder="نص الخبر..."></textarea></div>
+      <button class="btn-primary" onclick="addNewsItem()">نشر الخبر</button>
+      <div id="newsList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-notices" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">🔔 تبليغات الإدارة (Teacher Notices)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="field"><label>عنوان التبليغ</label><input id="noticeTitle" placeholder="عنوان التبليغ الإداري"></div>
+      <div class="field"><label>نص التبليغ</label><textarea id="noticeBody" rows="3" placeholder="تفاصيل التبليغ..."></textarea></div>
+      <button class="btn-primary" onclick="addNoticeItem()">نشر التبليغ</button>
+      <div id="noticesList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-chats" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">💬 المحادثات (Chats)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>الطرف / الموضوع</label><input id="chatPeer" placeholder="ولي أمر / معلم المادة"></div>
+        <div class="field"><label>الرسالة</label><input id="chatMsg" placeholder="اكتب رسالة..."></div>
+      </div>
+      <button class="btn-primary" onclick="addChatMsg()">إرسال رسالة</button>
+      <div id="chatsList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-chat_reports" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">🚩 بلاغات المحادثات (Chat Reports)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>المحادثة المبلغ عنها</label><input id="repTarget" placeholder="اسم المحادثة"></div>
+        <div class="field"><label>سبب البلاغ</label><input id="repReason" placeholder="ملاحظة إدارية"></div>
+      </div>
+      <button class="btn-primary" onclick="addChatReport()">تسجيل بلاغ</button>
+      <div id="reportsList" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="view-audit_log" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">📋 سجل التدقيق (Audit Log)</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div id="auditList"></div>
+    </section>
+
+    <section id="view-settings" class="sub-panel hidden">
+      <div class="sub-panel-top">
+        <h2 class="sub-panel-title">⚙️ إعدادات المدرسة</h2>
+        <button class="btn-back-dash" onclick="openView('dashboard')">العودة للرئيسية</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>اسم المدرسة</label><input id="cfgSchoolName"></div>
+        <div class="field"><label>رمز المدرسة الخاص</label><input id="cfgSchoolCode" dir="ltr"></div>
+      </div>
+      <button class="btn-primary" onclick="saveSchoolSettings()">حفظ إعدادات المدرسة</button>
+    </section>
+  </main>
+</div>
+
+<script>
+  var ROLE_LABELS = {
+    admin: 'الإدارة',
+    teacher: 'معلم',
+    parent: 'ولي أمر',
+    student: 'طالب'
+  };
+
+  var DEFAULT_DB = {
+    schoolName: 'دار المعارف الاهلية للبنين',
+    schoolCode: '2026',
+    counts: { students: 243, teachers: 31, classes: 9, parents: 0 },
+    users: [
+      { id: 1, role: 'admin', name: 'Mustafa Ali', extra: 'مدير النظام', phone: '07700000000', pass: 'admin2026' },
+      { id: 2, role: 'teacher', name: 'أ. أحمد خليل', extra: 'الرياضيات', phone: '07711111111', pass: '123456' },
+      { id: 3, role: 'parent', name: 'ولي أمر طالب', extra: 'متابعة الطالب', phone: '07722222222', pass: '123456' },
+      { id: 4, role: 'student', name: 'طالب تجريبي', extra: 'الثاني المتوسط - أ', phone: '07733333333', pass: '123456' }
+    ],
+    payments: [{ id: 1, student: 'علي حسين', total: 1500000, paid: 900000 }],
+    admissions: [],
+    medical: [],
+    classes: [{ id: 1, name: 'الأول المتوسط - أ', count: 27 }],
+    stAtt: [],
+    sfAtt: [],
+    genSubjects: [{ id: 1, name: 'الرياضيات', stage: 'المتوسطة' }, { id: 2, name: 'العلوم', stage: 'المتوسطة' }],
+    gradeSubjects: [{ id: 1, grade: 'الأول المتوسط', subject: 'الرياضيات', teacher: 'أ. أحمد خليل' }],
+    schedules: [{ id: 1, grade: 'الأول المتوسط', day: 'الأحد', lessons: 'رياضيات - عربي - إنجليزي' }],
+    exams: [],
+    homework: [],
+    buses: [{ id: 1, code: 'حافلة 01', route: 'المحمودية - حي الموظفين', driver: 'أبو علي' }],
+    news: [],
+    notices: [],
+    chats: [],
+    reports: [],
+    audit: [{ id: 1, text: 'تم تهيئة لوحة إدارة المدرسة بنجاح', time: 'الآن' }]
+  };
+
+  var db = JSON.parse(localStorage.getItem('maarif_admin_db_v1') || 'null') || DEFAULT_DB;
+  var sessionUser = JSON.parse(localStorage.getItem('maarif_admin_session_v1') || 'null');
+  var selectedLoginRole = 'admin';
+  var activeView = 'dashboard';
+
+  function persistDB() {
+    localStorage.setItem('maarif_admin_db_v1', JSON.stringify(db));
+  }
+
+  function addAudit(text) {
+    var nowStr = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+    db.audit.unshift({ id: Date.now(), text: text, time: nowStr });
+    persistDB();
+  }
+
+  function selectLoginRole(role) {
+    selectedLoginRole = role;
+    document.getElementById('roleStep').classList.add('hidden');
+    document.getElementById('credStep').classList.remove('hidden');
+    document.getElementById('loginErr').classList.add('hidden');
+    document.getElementById('chosenRoleLabel').textContent = 'الدخول كـ: ' + ROLE_LABELS[role];
+  }
+
+  function backToRoleStep() {
+    document.getElementById('credStep').classList.add('hidden');
+    document.getElementById('roleStep').classList.remove('hidden');
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    var code = document.getElementById('loginCode').value.trim();
+    var phone = document.getElementById('loginPhone').value.trim();
+    var pass = document.getElementById('loginPass').value.trim();
+    var err = document.getElementById('loginErr');
+
+    if (code !== db.schoolCode) {
+      err.textContent = 'رمز المدرسة الخاص غير صحيح';
+      err.classList.remove('hidden');
+      return;
+    }
+
+    var found = db.users.find(function(u) {
+      return u.role === selectedLoginRole && u.phone === phone && u.pass === pass;
+    });
+
+    if (!found) {
+      err.textContent = 'رقم الهاتف أو كلمة المرور غير صحيحة';
+      err.classList.remove('hidden');
+      return;
+    }
+
+    sessionUser = found;
+    localStorage.setItem('maarif_admin_session_v1', JSON.stringify(sessionUser));
+    bootApp();
+  }
+
+  function logoutUser() {
+    sessionUser = null;
+    localStorage.removeItem('maarif_admin_session_v1');
+    closeDrawer();
+    document.getElementById('appShell').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+    backToRoleStep();
+  }
+
+  function formatEnglishDate() {
+    try {
+      return new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    } catch (e) {
+      return 'Friday, December 4';
+    }
+  }
+
+  function bootApp() {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('appShell').classList.remove('hidden');
+
+    var uName = sessionUser ? sessionUser.name : 'Mustafa';
+    var uRole = sessionUser ? sessionUser.role : 'admin';
+    var firstChar = (uName || 'M').charAt(0).toUpperCase();
+    var dateStr = formatEnglishDate();
+
+    document.getElementById('loginSchoolName').textContent = db.schoolName;
+    document.getElementById('drawerSchoolName').textContent = db.schoolName;
+    document.getElementById('heroSchoolTitle').textContent = db.schoolName;
+    document.getElementById('drawerRoleBadge').textContent = ROLE_LABELS[uRole] || 'الإدارة';
+
+    document.getElementById('topAvatar').textContent = firstChar;
+    document.getElementById('drawerAvatarLetter').textContent = firstChar;
+    document.getElementById('topGreeting').textContent = 'صباح الخير ' + uName;
+    document.getElementById('topDateText').textContent = dateStr;
+    document.getElementById('heroDateSub').textContent = dateStr;
+    document.getElementById('drawerUserName').textContent = uName;
+    document.getElementById('drawerUserRoleSub').textContent = sessionUser ? sessionUser.extra : 'مدير النظام';
+
+    document.getElementById('cfgSchoolName').value = db.schoolName;
+    document.getElementById('cfgSchoolCode').value = db.schoolCode;
+
+    buildDrawerMenu();
+    refreshAllSections();
+    openView('dashboard');
+  }
+
+  function buildDrawerMenu() {
+    var items = [
+      { section: 'الإدارة', id: 'dashboard', ar: 'الرئيسية', en: 'Dashboard', icon: '⊞', activePill: true },
+      { id: 'accounting', ar: 'نظام المحاسبة', en: 'Accounting System', icon: '💳', highlight: true },
+      { id: 'search', ar: 'البحث', en: 'Search', icon: '🔍' },
+      { section: 'الطلاب', id: 'admission', ar: 'قبول الطالب', en: 'Student Admission', icon: '✅' },
+      { id: 'medical', ar: 'الفحص الطبي', en: 'Medical Examination', icon: '🩺' },
+      { section: 'الحسابات والصفوف', id: 'accounts', ar: 'الحسابات', en: 'Accounts', icon: '👤⚙' },
+      { id: 'classes', ar: 'الصفوف', en: 'Classes', icon: '👥' },
+      { section: 'الحضور', id: 'student_attendance', ar: 'حضور الطلاب', en: 'Attendance', icon: '🖐️' },
+      { id: 'staff_attendance', ar: 'حضور الموظفين', en: 'Staff Attendance', icon: '🪪' },
+      { section: 'التعليم', id: 'general_subjects', ar: 'مواد جميع الصفوف', en: 'General Subjects', icon: '📚' },
+      { id: 'grade_subjects', ar: 'مواد الصفوف', en: 'Grade Subjects', icon: '📖' },
+      { id: 'schedules', ar: 'الجداول', en: 'Schedules', icon: '🗓️' },
+      { id: 'exams', ar: 'امتحانات الصفوف', en: 'Class Exams', icon: '📝' },
+      { id: 'homework', ar: 'واجبات الصفوف', en: 'Class Homework', icon: '📋' },
+      { section: 'النقل', id: 'buses', ar: 'الحافلات', en: 'School Buses', icon: '🚌' },
+      { section: 'التواصل', id: 'news', ar: 'الأخبار', en: 'News', icon: '📣' },
+      { id: 'notices', ar: 'تبليغات الإدارة', en: 'Teacher Notices', icon: '🔔' },
+      { id: 'chats', ar: 'المحادثات', en: 'Chats', icon: '💬' },
+      { id: 'chat_reports', ar: 'بلاغات المحادثات', en: 'Chat Reports', icon: '🚩' },
+      { section: 'السجلات', id: 'audit_log', ar: 'سجل التدقيق', en: 'Audit Log', icon: '📋' },
+      { id: 'settings', ar: 'إعدادات المدرسة', en: 'School Settings', icon: '⚙️' }
+    ];
+
+    var box = document.getElementById('drawerNavList');
+    box.innerHTML = '';
+
+    items.forEach(function(it) {
+      if (it.section) {
+        var sec = document.createElement('div');
+        sec.className = 'drawer-section-label';
+        sec.textContent = it.section;
+        box.appendChild(sec);
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'drawer-nav-item' + (activeView === it.id ? ' active' : '') + (it.highlight && activeView !== it.id ? ' highlight-pill' : '');
+      btn.onclick = function() {
+        openView(it.id);
+        closeDrawer();
+      };
+      btn.innerHTML =
+        '<div class="drawer-icon-badge">' + it.icon + '</div>' +
+        '<div class="drawer-nav-texts"><div class="drawer-nav-ar">' + it.ar + '</div><div class="drawer-nav-en">' + it.en + '</div></div>' +
+        (it.highlight ? '<span>←</span>' : '');
+      box.appendChild(btn);
+    });
+  }
+
+  function openDrawer() {
+    buildDrawerMenu();
+    document.getElementById('drawerBackdrop').classList.remove('hidden');
+  }
+
+  function closeDrawer() {
+    document.getElementById('drawerBackdrop').classList.add('hidden');
+  }
+
+  function closeDrawerOnBackdrop(e) {
+    if (e.target.id === 'drawerBackdrop') closeDrawer();
+  }
+
+  var ALL_VIEWS = [
+    'dashboard', 'accounting', 'accounts', 'search', 'admission', 'medical',
+    'classes', 'student_attendance', 'staff_attendance', 'general_subjects',
+    'grade_subjects', 'schedules', 'exams', 'homework', 'buses', 'news',
+    'notices', 'chats', 'chat_reports', 'audit_log', 'settings'
+  ];
+
+  function openView(viewId) {
+    activeView = viewId;
+    ALL_VIEWS.forEach(function(v) {
+      var el = document.getElementById('view-' + v);
+      if (el) el.classList.add('hidden');
+    });
+    var target = document.getElementById('view-' + viewId);
+    if (target) target.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function refreshAllSections() {
+    var stCount = db.counts.students + db.users.filter(function(u){ return u.role === 'student'; }).length - 1;
+    var tcCount = db.counts.teachers + db.users.filter(function(u){ return u.role === 'teacher'; }).length - 1;
+    var clCount = Math.max(db.counts.classes, db.classes.length);
+    var prCount = db.counts.parents + db.users.filter(function(u){ return u.role === 'parent'; }).length - 1;
+
+    document.getElementById('statStudentsCount').textContent = stCount;
+    document.getElementById('statTeachersCount').textContent = tcCount;
+    document.getElementById('statClassesCount').textContent = clCount;
+    document.getElementById('statParentsCount').textContent = prCount;
+
+    renderAccounting();
+    renderAccounts();
+    renderSimpleLists();
+  }
+
+  function addPaymentRecord() {
+    var st = document.getElementById('accStudentInput').value.trim();
+    var tot = Number(document.getElementById('accTotalInput').value || 0);
+    var paid = Number(document.getElementById('accPaidInput').value || 0);
+    if (!st || !tot) return alert('يرجى إدخال اسم الطالب والقسط الكلي');
+    db.payments.unshift({ id: Date.now(), student: st, total: tot, paid: paid });
+    addAudit('إضافة سجل قسط للطالب: ' + st);
+    document.getElementById('accStudentInput').value = '';
+    document.getElementById('accTotalInput').value = '';
+    document.getElementById('accPaidInput').value = '';
+    renderAccounting();
+  }
+
+  function delPayment(id) {
+    db.payments = db.payments.filter(function(p){ return p.id !== id; });
+    persistDB();
+    renderAccounting();
+  }
+
+  function renderAccounting() {
+    var total = 0, paid = 0;
+    var tb = document.getElementById('accTableBody');
+    tb.innerHTML = '';
+    db.payments.forEach(function(p) {
+      total += Number(p.total);
+      paid += Number(p.paid);
+      var rem = Number(p.total) - Number(p.paid);
+      tb.innerHTML += '<tr><td><b>' + p.student + '</b></td><td>' + Number(p.total).toLocaleString() + '</td><td>' + Number(p.paid).toLocaleString() + '</td><td>' + rem.toLocaleString() + '</td><td><button class="btn-danger-sm" onclick="delPayment(' + p.id + ')">حذف</button></td></tr>';
+    });
+    document.getElementById('accTotalAmount').textContent = total.toLocaleString() + ' د.ع';
+    document.getElementById('accPaidAmount').textContent = paid.toLocaleString() + ' د.ع';
+    document.getElementById('accDueAmount').textContent = (total - paid).toLocaleString() + ' د.ع';
+  }
+
+  function addAccountRecord() {
+    var role = document.getElementById('newAccRole').value;
+    var name = document.getElementById('newAccName').value.trim();
+    var extra = document.getElementById('newAccExtra').value.trim() || ROLE_LABELS[role];
+    var phone = document.getElementById('newAccPhone').value.trim();
+    var pass = document.getElementById('newAccPass').value.trim();
+    if (!name || !phone || !pass) return alert('يرجى إكمال بيانات الحساب');
+    db.users.unshift({ id: Date.now(), role: role, name: name, extra: extra, phone: phone, pass: pass });
+    addAudit('إنشاء حساب (' + ROLE_LABELS[role] + '): ' + name);
+    document.getElementById('newAccName').value = '';
+    document.getElementById('newAccPhone').value = '';
+    document.getElementById('newAccPass').value = '';
+    refreshAllSections();
+  }
+
+  function delAccountRecord(id) {
+    if (id === 1) return alert('لا يمكن حذف الحساب الرئيسي');
+    db.users = db.users.filter(function(u){ return u.id !== id; });
+    persistDB();
+    refreshAllSections();
+  }
+
+  function renderAccounts() {
+    var tb = document.getElementById('accountsTableBody');
+    tb.innerHTML = '';
+    db.users.forEach(function(u) {
+      tb.innerHTML += '<tr><td><b>' + u.name + '</b></td><td>' + (ROLE_LABELS[u.role] || u.role) + '</td><td>' + u.extra + '</td><td dir="ltr">' + u.phone + '</td><td>' + (u.id !== 1 ? '<button class="btn-danger-sm" onclick="delAccountRecord(' + u.id + ')">حذف</button>' : '🔒') + '</td></tr>';
+    });
+  }
+
+  function addAdmission() {
+    var n = document.getElementById('admName').value.trim();
+    var g = document.getElementById('admGrade').value.trim() || 'الأول المتوسط';
+    var p = document.getElementById('admPhone').value.trim();
+    if (!n) return;
+    db.admissions.unshift({ id: Date.now(), title: n + ' — ' + g, sub: 'هاتف: ' + p });
+    addAudit('تسجيل طلب قبول للطالب: ' + n);
+    document.getElementById('admName').value = '';
+    renderSimpleLists();
+  }
+
+  function addMedical() {
+    var s = document.getElementById('medStudent').value.trim();
+    var n = document.getElementById('medNote').value.trim() || 'سليم';
+    var st = document.getElementById('medStatus').value;
+    if (!s) return;
+    db.medical.unshift({ id: Date.now(), title: s + ' (' + st + ')', sub: n });
+    addAudit('تسجيل فحص طبي للطالب: ' + s);
+    document.getElementById('medStudent').value = '';
+    renderSimpleLists();
+  }
+
+  function addClassItem() {
+    var n = document.getElementById('clsName').value.trim();
+    var c = Number(document.getElementById('clsCount').value || 0);
+    if (!n) return;
+    db.classes.unshift({ id: Date.now(), name: n, count: c });
+    addAudit('إضافة صف دراسي: ' + n);
+    document.getElementById('clsName').value = '';
+    refreshAllSections();
+  }
+
+  function addAttendance(kind) {
+    if (kind === 'students') {
+      var n = document.getElementById('attStName').value.trim();
+      var g = document.getElementById('attStGrade').value.trim() || 'المتوسطة';
+      var st = document.getElementById('attStState').value;
+      if (!n) return;
+      db.stAtt.unshift({ id: Date.now(), title: n + ' — ' + st, sub: g });
+      addAudit('حضور طالب (' + st + '): ' + n);
+      document.getElementById('attStName').value = '';
+    } else {
+      var sn = document.getElementById('attSfName').value.trim();
+      var sr = document.getElementById('attSfRole').value.trim() || 'كادر المدرسة';
+      var sst = document.getElementById('attSfState').value;
+      if (!sn) return;
+      db.sfAtt.unshift({ id: Date.now(), title: sn + ' — ' + sst, sub: sr });
+      addAudit('حضور موظف (' + sst + '): ' + sn);
+      document.getElementById('attSfName').value = '';
+    }
+    renderSimpleLists();
+  }
+
+  function addGeneralSubject() {
+    var n = document.getElementById('genSubName').value.trim();
+    var st = document.getElementById('genSubStage').value.trim() || 'المتوسطة';
+    if (!n) return;
+    db.genSubjects.unshift({ id: Date.now(), name: n, stage: st });
+    addAudit('إضافة مادة عامة: ' + n);
+    document.getElementById('genSubName').value = '';
+    renderSimpleLists();
+  }
+
+  function addGradeSubject() {
+    var g = document.getElementById('grSubClass').value.trim();
+    var s = document.getElementById('grSubTitle').value.trim();
+    var t = document.getElementById('grSubTeacher').value.trim() || 'معلم المادة';
+    if (!g || !s) return;
+    db.gradeSubjects.unshift({ id: Date.now(), title: g + ' — ' + s, sub: t });
+    addAudit('تخصيص مادة ' + s + ' للصف ' + g);
+    document.getElementById('grSubTitle').value = '';
+    renderSimpleLists();
+  }
+
+  function addScheduleRow() {
+    var g = document.getElementById('schGrade').value.trim();
+    var d = document.getElementById('schDay').value.trim();
+    var l = document.getElementById('schLessons').value.trim();
+    if (!g || !d || !l) return;
+    db.schedules.unshift({ id: Date.now(), title: g + ' — ' + d, sub: l });
+    addAudit('تحديث جدول ' + g + ' ليوم ' + d);
+    document.getElementById('schLessons').value = '';
+    renderSimpleLists();
+  }
+
+  function addExamItem() {
+    var g = document.getElementById('exGrade').value.trim();
+    var s = document.getElementById('exSubject').value.trim();
+    var d = document.getElementById('exDate').value.trim() || 'قريباً';
+    if (!g || !s) return;
+    db.exams.unshift({ id: Date.now(), title: g + ' — ' + s, sub: d });
+    addAudit('إضافة امتحان ' + s + ' لصف ' + g);
+    document.getElementById('exSubject').value = '';
+    renderSimpleLists();
+  }
+
+  function addHomeworkItem() {
+    var g = document.getElementById('hwGrade').value.trim();
+    var s = document.getElementById('hwSub').value.trim();
+    var due = document.getElementById('hwDue').value.trim() || 'غداً';
+    var desc = document.getElementById('hwDesc').value.trim();
+    if (!g || !s || !desc) return;
+    db.homework.unshift({ id: Date.now(), title: g + ' — ' + s + ' (' + due + ')', sub: desc });
+    addAudit('نشر واجب ' + s + ' لصف ' + g);
+    document.getElementById('hwDesc').value = '';
+    renderSimpleLists();
+  }
+
+  function addBusItem() {
+    var c = document.getElementById('busCode').value.trim();
+    var r = document.getElementById('busRoute').value.trim();
+    var d = document.getElementById('busDriver').value.trim();
+    if (!c || !r) return;
+    db.buses.unshift({ id: Date.now(), code: c, title: c + ' — ' + r, sub: d || 'سائق الحافلة' });
+    addAudit('إضافة حافلة: ' + c);
+    document.getElementById('busCode').value = '';
+    document.getElementById('busRoute').value = '';
+    renderSimpleLists();
+  }
+
+  function addNewsItem() {
+    var t = document.getElementById('newsTitle').value.trim();
+    var b = document.getElementById('newsBody').value.trim();
+    if (!t || !b) return;
+    db.news.unshift({ id: Date.now(), title: t, sub: b });
+    addAudit('نشر خبر مدرسي: ' + t);
+    document.getElementById('newsTitle').value = '';
+    document.getElementById('newsBody').value = '';
+    renderSimpleLists();
+  }
+
+  function addNoticeItem() {
+    var t = document.getElementById('noticeTitle').value.trim();
+    var b = document.getElementById('noticeBody').value.trim();
+    if (!t || !b) return;
+    db.notices.unshift({ id: Date.now(), title: t, sub: b });
+    addAudit('نشر تبليغ إداري: ' + t);
+    document.getElementById('noticeTitle').value = '';
+    document.getElementById('noticeBody').value = '';
+    renderSimpleLists();
+  }
+
+  function addChatMsg() {
+    var p = document.getElementById('chatPeer').value.trim() || 'رسالة عامة';
+    var m = document.getElementById('chatMsg').value.trim();
+    if (!m) return;
+    db.chats.unshift({ id: Date.now(), title: p, sub: m });
+    document.getElementById('chatMsg').value = '';
+    renderSimpleLists();
+  }
+
+  function addChatReport() {
+    var t = document.getElementById('repTarget').value.trim();
+    var r = document.getElementById('repReason').value.trim() || 'مراجعة إدارية';
+    if (!t) return;
+    db.reports.unshift({ id: Date.now(), title: t, sub: r });
+    addAudit('تسجيل بلاغ محادثة: ' + t);
+    document.getElementById('repTarget').value = '';
+    renderSimpleLists();
+  }
+
+  function paintCards(elId, arr, mapFn) {
+    var box = document.getElementById(elId);
+    if (!box) return;
+    if (!arr || !arr.length) {
+      box.innerHTML = '<div style="color:var(--muted); font-size:13px;">لا توجد سجلات مضافة بعد.</div>';
+      return;
+    }
+    box.innerHTML = arr.map(mapFn).join('');
+  }
+
+  function renderSimpleLists() {
+    paintCards('admissionList', db.admissions, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('medicalList', db.medical, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('classesList', db.classes, function(x){ return '<div class="list-card"><b>' + x.name + '</b><div style="font-size:12px; color:var(--muted);">عدد الطلاب: ' + x.count + '</div></div>'; });
+    paintCards('stAttList', db.stAtt, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('sfAttList', db.sfAtt, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('genSubList', db.genSubjects, function(x){ return '<div class="list-card"><b>' + x.name + '</b><div style="font-size:12px; color:var(--muted);">' + x.stage + '</div></div>'; });
+    paintCards('gradeSubList', db.gradeSubjects, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('schedulesList', db.schedules, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('examsList', db.exams, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('homeworkList', db.homework, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('busesList', db.buses, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('newsList', db.news, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('noticesList', db.notices, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('chatsList', db.chats, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('reportsList', db.reports, function(x){ return '<div class="list-card"><b>' + x.title + '</b><div style="font-size:12px; color:var(--muted);">' + x.sub + '</div></div>'; });
+    paintCards('auditList', db.audit, function(x){ return '<div class="list-card"><b>' + x.text + '</b><div style="font-size:11px; color:var(--muted);">' + x.time + '</div></div>'; });
+  }
+
+  function runGlobalSearch() {
+    var q = (document.getElementById('globalSearchQuery').value || '').trim().toLowerCase();
+    var box = document.getElementById('globalSearchResults');
+    if (!q) {
+      box.innerHTML = '<div style="color:var(--muted); font-size:13px;">اكتب كلمة للبحث في الحسابات، الصفوف، المواد، الواجبات، أو الحافلات.</div>';
+      return;
+    }
+    var hits = [];
+    db.users.forEach(function(u){ if ((u.name + u.extra).toLowerCase().indexOf(q) > -1) hits.push('حساب: ' + u.name + ' (' + u.extra + ')'); });
+    db.classes.forEach(function(c){ if (c.name.toLowerCase().indexOf(q) > -1) hits.push('صف: ' + c.name); });
+    db.genSubjects.forEach(function(s){ if (s.name.toLowerCase().indexOf(q) > -1) hits.push('مادة: ' + s.name); });
+    db.homework.forEach(function(h){ if ((h.title + h.sub).toLowerCase().indexOf(q) > -1) hits.push('واجب: ' + h.title + ' — ' + h.sub); });
+    db.buses.forEach(function(b){ if (b.title.toLowerCase().indexOf(q) > -1) hits.push('حافلة: ' + b.title); });
+
+    box.innerHTML = hits.length
+      ? hits.map(function(h){ return '<div class="list-card">' + h + '</div>'; }).join('')
+      : '<div style="color:var(--muted); font-size:13px;">لا توجد نتائج مطابقة.</div>';
+  }
+
+  function saveSchoolSettings() {
+    var n = document.getElementById('cfgSchoolName').value.trim();
+    var c = document.getElementById('cfgSchoolCode').value.trim();
+    if (!n || !c) return alert('يرجى إدخال اسم المدرسة ورمزها');
+    db.schoolName = n;
+    db.schoolCode = c;
+    addAudit('تحديث اسم المدرسة ورمز الدخول');
+    bootApp();
+    alert('تم حفظ الإعدادات بنجاح');
+  }
+
+  document.getElementById('loginSchoolName').textContent = db.schoolName;
+  if (sessionUser) {
+    bootApp();
+  }
+</script>
+</body>
+</html>
