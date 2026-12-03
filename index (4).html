@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>منصة دار المعارف التعليمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --secondary: #1e88e5;
+      --accent: #0ea5e9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #102a43;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --success: #0d9488;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(9, 50, 86, 0.22);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-titles small {
+      display: block;
+      font-size: 11.5px;
+      opacity: 0.9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chip-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+    }
+
+    .dot.online {
+      background: #34d399;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      font-family: 'Cairo', sans-serif;
+      background: var(--card);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .cloud-card {
+      border: 2px solid #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.14);
+    }
+
+    .status-box {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .status-box.ok {
+      background: var(--success-bg);
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .status-box.err {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .status-box.warn {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .role-btn {
+      font-family: 'Cairo', sans-serif;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .announcement-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fafcff;
+    }
+
+    .announcement-item h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      color: var(--primary);
+    }
+
+    .announcement-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .announcement-item small {
+      display: block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-logo" id="headerLogo">م</div>
+      <div class="brand-titles">
+        <h1 id="headerSchoolName">ثانوية دار المعارف الأهلية</h1>
+        <small id="headerSchoolSub">منصة المتابعة المدرسية السحابية • رمز المدرسة: <span id="headerSchoolCode">2026</span></small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="chip-badge" id="cloudIndicator">
+        <span class="dot" id="cloudDot"></span>
+        <span id="cloudIndicatorText">محلي</span>
+      </span>
+      <button class="btn btn-sm btn-ghost hidden" id="logoutBtn" onclick="logoutUser()">خروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="nav-tabs" id="mainTabs">
+      <button class="tab-btn active" data-tab="loginTab" onclick="switchTab('loginTab')">تسجيل الدخول</button>
+      <button class="tab-btn" data-tab="portalTab" onclick="switchTab('portalTab')">لوحة المنصة</button>
+      <button class="tab-btn" data-tab="settingsTab" onclick="switchTab('settingsTab')">إعدادات المدرسة وقاعدة البيانات</button>
+    </div>
+
+    <!-- TAB 1: LOGIN -->
+    <section id="loginTab" class="card">
+      <h2 class="card-title">الدخول إلى المنصة المدرسية</h2>
+      <p class="card-desc">اختر صفتك ثم أدخل رمز المدرسة وبيانات الدخول لمزامنة البيانات عبر الأجهزة.</p>
+
+      <div class="role-switch">
+        <button type="button" class="role-btn active" id="roleStudent" onclick="selectRole('student')">طالب</button>
+        <button type="button" class="role-btn" id="roleTeacher" onclick="selectRole('teacher')">مدرس</button>
+        <button type="button" class="role-btn" id="roleAdmin" onclick="selectRole('admin')">إدارة</button>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="loginSchoolCode">رمز المدرسة</label>
+            <input type="text" id="loginSchoolCode" value="2026" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPhone">رقم الهاتف أو اسم المستخدم</label>
+            <input type="text" id="loginPhone" value="07762433553" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" value="123456" required />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">دخول إلى المنصة</button>
+          <button type="button" class="btn btn-outline" onclick="pullFromCloud(true)">تحديث البيانات من السحابة</button>
+        </div>
+      </form>
+
+      <div class="status-box" id="loginStatus">الحالة: جاهز لتسجيل الدخول. (حساب الطالب الافتراضي للتجربة: رمز 2026، هاتف 07762433553، كلمة المرور 123456)</div>
+    </section>
+
+    <!-- TAB 2: PORTAL -->
+    <section id="portalTab" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2 class="card-title" id="welcomeTitle">مرحباً بك في المنصة</h2>
+          <p class="card-desc" id="welcomeMeta">الصفة: زائر</p>
+        </div>
+        <span class="pill" id="activeRolePill">غير مسجل</span>
+      </div>
+
+      <div id="staffComposer" class="hidden" style="margin-bottom:18px; padding-top:12px; border-top:1px solid var(--border);">
+        <h3 style="margin:0 0 10px; font-size:15px; color:var(--primary);">نشر تبليغ أو واجب جديد</h3>
+        <div class="form-group">
+          <label for="postTitle">العنوان</label>
+          <input type="text" id="postTitle" placeholder="مثال: جدول الامتحانات أو واجب الرياضيات" />
+        </div>
+        <div class="form-group">
+          <label for="postBody">التفاصيل</label>
+          <textarea id="postBody" rows="3" placeholder="اكتب نص التبليغ أو التعليمات للطلاب..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="addAnnouncement()">نشر ومزامنة مع السحابة</button>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px; font-size:15px; color:var(--primary);">التبليغات والأنشطة المدرسية</h3>
+      <div id="announcementsList"></div>
+    </section>
+
+    <!-- TAB 3: SETTINGS + CLOUD DATABASE -->
+    <section id="settingsTab" class="hidden">
+      <div class="card">
+        <h2 class="card-title">إعدادات هوية المدرسة</h2>
+        <p class="card-desc">تخصيص اسم المدرسة، الرمز، الشعار، وألوان الواجهة لجميع المستخدمين.</p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="cfgSchoolName">اسم المدرسة</label>
+            <input type="text" id="cfgSchoolName" value="ثانوية دار المعارف الأهلية" />
+          </div>
+          <div class="form-group">
+            <label for="cfgSchoolCode">رمز المدرسة</label>
+            <input type="text" id="cfgSchoolCode" value="2026" />
+          </div>
+          <div class="form-group">
+            <label for="cfgLogoText">حرف أو نص الشعار المختصر</label>
+            <input type="text" id="cfgLogoText" value="م" maxlength="4" />
+          </div>
+          <div class="form-group">
+            <label for="cfgPrimaryColor">اللون الأساسي للمنصة</label>
+            <input type="color" id="cfgPrimaryColor" value="#0f4c81" style="height:44px; padding:4px;" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="saveSchoolIdentity()">حفظ هوية المدرسة</button>
+        </div>
+      </div>
+
+      <div class="card cloud-card" id="cloudSettingsCard">
+        <h2 class="card-title">ربط قاعدة البيانات السحابية</h2>
+        <p class="card-desc">اربط المنصة بقاعدة بيانات Supabase لمزامنة الإعدادات والحسابات والتبليغات بين جميع الهواتف والأجهزة.</p>
+
+        <div class="form-group">
+          <label for="cfgCloudUrl">رابط المشروع السحابي</label>
+          <input type="url" id="cfgCloudUrl" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+        </div>
+
+        <div class="form-group">
+          <label for="cfgCloudKey">مفتاح الوصول العام</label>
+          <input type="text" id="cfgCloudKey" placeholder="sb_publishable_... أو eyJ..." />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="cfgCloudTable">اسم الجدول</label>
+            <input type="text" id="cfgCloudTable" value="school_platforms" />
+          </div>
+          <div class="form-group">
+            <label for="cfgCloudSlug">معرف المدرسة السحابي</label>
+            <input type="text" id="cfgCloudSlug" value="maarif-school-2026" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-success" id="saveAndSyncCloud" onclick="saveAndSyncCloud()">حفظ ومزامنة الآن مع السحابة</button>
+          <button type="button" class="btn btn-outline" id="pullFromCloudBtn" onclick="pullFromCloud(true)">سحب من السحابة</button>
+        </div>
+
+        <div class="status-box" id="cloudStatus">الحالة: لم يتم الربط السحابي بعد (يعمل حالياً بالتخزين المحلي).</div>
+      </div>
+    </section>
+
+    <div class="footer-note">منصة دار المعارف التعليمية • نسخة ويب قابلة للتثبيت مع مزامنة سحابية</div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "maarif_school_platform_state_v1";
+    let selectedRole = "student";
+    let currentSession = null;
+
+    const defaultState = {
+      school: {
+        name: "ثانوية دار المعارف الأهلية",
+        code: "2026",
+        logoText: "م",
+        primaryColor: "#0f4c81"
+      },
+      cloud: {
+        url: "",
+        anonKey: "",
+        table: "school_platforms",
+        slug: "maarif-school-2026",
+        lastSync: ""
+      },
+      users: [
+        { role: "student", name: "طالب تجريبي", phone: "07762433553", password: "123456" },
+        { role: "teacher", name: "كادر تدريسي", phone: "07700000001", password: "123" },
+        { role: "admin", name: "إدارة المدرسة", phone: "07700000000", password: "admin" }
+      ],
+      announcements: [
+        {
+          id: "init-1",
+          title: "أهلاً بكم في المنصة المدرسية",
+          body: "تم تفعيل المنصة المدرسية مع إمكانية المزامنة السحابية لمتابعة التبليغات والواجبات من أي جهاز.",
+          author: "إدارة المدرسة",
+          createdAt: "2026-12-04"
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          school: { ...defaultState.school, ...(parsed.school || {}) },
+          cloud: { ...defaultState.cloud, ...(parsed.cloud || {}) },
+          users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : defaultState.users,
+          announcements: Array.isArray(parsed.announcements) ? parsed.announcements : defaultState.announcements
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyThemeAndInputs() {
+      document.documentElement.style.setProperty("--primary", state.school.primaryColor || "#0f4c81");
+      document.title = state.school.name || "المنصة المدرسية";
+      document.getElementById("headerSchoolName").textContent = state.school.name;
+      document.getElementById("headerSchoolCode").textContent = state.school.code;
+      document.getElementById("headerLogo").textContent = state.school.logoText || "م";
+
+      document.getElementById("cfgSchoolName").value = state.school.name;
+      document.getElementById("cfgSchoolCode").value = state.school.code;
+      document.getElementById("cfgLogoText").value = state.school.logoText || "م";
+      document.getElementById("cfgPrimaryColor").value = state.school.primaryColor || "#0f4c81";
+      document.getElementById("loginSchoolCode").value = state.school.code;
+
+      document.getElementById("cfgCloudUrl").value = state.cloud.url || "";
+      document.getElementById("cfgCloudKey").value = state.cloud.anonKey || "";
+      document.getElementById("cfgCloudTable").value = state.cloud.table || "school_platforms";
+      document.getElementById("cfgCloudSlug").value = state.cloud.slug || "maarif-school-2026";
+
+      const dot = document.getElementById("cloudDot");
+      const badgeText = document.getElementById("cloudIndicatorText");
+      const statusEl = document.getElementById("cloudStatus");
+
+      if (state.cloud.url && state.cloud.anonKey) {
+        dot.classList.add("online");
+        badgeText.textContent = "سحابي";
+        statusEl.textContent = state.cloud.lastSync
+          ? `الحالة: متصل بالسحابة — آخر مزامنة: ${state.cloud.lastSync}`
+          : "الحالة: بيانات الربط السحابي محفوظة وجاهزة للمزامنة.";
+        statusEl.className = "status-box ok";
+      } else {
+        dot.classList.remove("online");
+        badgeText.textContent = "محلي";
+        statusEl.textContent = "الحالة: لم يتم الربط السحابي بعد (يعمل حالياً بالتخزين المحلي).";
+        statusEl.className = "status-box";
+      }
+
+      renderAnnouncements();
+      renderSessionUI();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      ["loginTab", "portalTab", "settingsTab"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== tabId);
+      });
+    }
+
+    function selectRole(role) {
+      selectedRole = role;
+      ["student", "teacher", "admin"].forEach((r) => {
+        document.getElementById("role" + r.charAt(0).toUpperCase() + r.slice(1)).classList.toggle("active", r === role);
+      });
+      const phoneInput = document.getElementById("loginPhone");
+      const passInput = document.getElementById("loginPassword");
+      if (role === "student") {
+        phoneInput.value = "07762433553";
+        passInput.value = "123456";
+      } else if (role === "teacher") {
+        phoneInput.value = "07700000001";
+        passInput.value = "123";
+      } else {
+        phoneInput.value = "07700000000";
+        passInput.value = "admin";
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const code = document.getElementById("loginSchoolCode").value.trim();
+      const phone = document.getElementById("loginPhone").value.trim();
+      const pass = document.getElementById("loginPassword").value.trim();
+      const loginStatus = document.getElementById("loginStatus");
+
+      if (code !== String(state.school.code).trim()) {
+        loginStatus.textContent = "الحالة: رمز المدرسة غير صحيح.";
+        loginStatus.className = "status-box err";
+        return;
+      }
+
+      const matched = state.users.find(
+        (u) => u.phone.trim() === phone && String(u.password) === pass
+      );
+
+      if (!matched) {
+        loginStatus.textContent = "الحالة: بيانات الدخول غير مطابقة للحسابات المسجلة.";
+        loginStatus.className = "status-box err";
+        return;
+      }
+
+      currentSession = {
+        role: matched.role,
+        name: matched.name,
+        phone: matched.phone
+      };
+
+      loginStatus.textContent = `الحالة: تم تسجيل الدخول بنجاح باسم (${matched.name}).`;
+      loginStatus.className = "status-box ok";
+      renderSessionUI();
+      switchTab("portalTab");
+    }
+
+    function logoutUser() {
+      currentSession = null;
+      renderSessionUI();
+      switchTab("loginTab");
+    }
+
+    function renderSessionUI() {
+      const logoutBtn = document.getElementById("logoutBtn");
+      const welcomeTitle = document.getElementById("welcomeTitle");
+      const welcomeMeta = document.getElementById("welcomeMeta");
+      const pill = document.getElementById("activeRolePill");
+      const staffComposer = document.getElementById("staffComposer");
+
+      const roleArabic = {
+        student: "طالب",
+        teacher: "مدرس",
+        admin: "إدارة"
+      };
+
+      if (currentSession) {
+        logoutBtn.classList.remove("hidden");
+        welcomeTitle.textContent = `مرحباً، ${currentSession.name}`;
+        welcomeMeta.textContent = `المدرسة: ${state.school.name} • الهاتف: ${currentSession.phone}`;
+        pill.textContent = roleArabic[currentSession.role] || currentSession.role;
+        staffComposer.classList.toggle("hidden", currentSession.role === "student");
+      } else {
+        logoutBtn.classList.add("hidden");
+        welcomeTitle.textContent = `لوحة ${state.school.name}`;
+        welcomeMeta.textContent = "يمكنك استعراض التبليغات العامة أو تسجيل الدخول للوصول الكامل.";
+        pill.textContent = "زائر";
+        staffComposer.classList.add("hidden");
+      }
+    }
+
+    function renderAnnouncements() {
+      const listEl = document.getElementById("announcementsList");
+      if (!state.announcements.length) {
+        listEl.innerHTML = `<div class="status-box">لا توجد تبليغات منشورة حالياً.</div>`;
+        return;
+      }
+      listEl.innerHTML = state.announcements
+        .map(
+          (item) => `
+          <div class="announcement-item">
+            <h4>${escapeHtml(item.title)}</h4>
+            <p>${escapeHtml(item.body)}</p>
+            <small>بواسطة: ${escapeHtml(item.author || "الإدارة")} • ${escapeHtml(item.createdAt || "")}</small>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function addAnnouncement() {
+      const title = document.getElementById("postTitle").value.trim();
+      const body = document.getElementById("postBody").value.trim();
+      if (!title || !body) return;
+
+      state.announcements.unshift({
+        id: "post-" + Date.now(),
+        title,
+        body,
+        author: currentSession ? currentSession.name : "الإدارة",
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postBody").value = "";
+      saveLocalState();
+      renderAnnouncements();
+
+      if (state.cloud.url && state.cloud.anonKey) {
+        await pushToCloud();
+      }
+    }
+
+    function saveSchoolIdentity() {
+      state.school.name = document.getElementById("cfgSchoolName").value.trim() || defaultState.school.name;
+      state.school.code = document.getElementById("cfgSchoolCode").value.trim() || defaultState.school.code;
+      state.school.logoText = document.getElementById("cfgLogoText").value.trim() || "م";
+      state.school.primaryColor = document.getElementById("cfgPrimaryColor").value || "#0f4c81";
+      saveLocalState();
+      applyThemeAndInputs();
+      alert("تم حفظ هوية المدرسة محلياً. اضغط (حفظ ومزامنة الآن مع السحابة) لرفع التحديث إلى السحابة.");
+    }
+
+    function readCloudInputs() {
+      const url = document.getElementById("cfgCloudUrl").value.trim().replace(/\/+$/, "");
+      const anonKey = document.getElementById("cfgCloudKey").value.trim();
+      const table = document.getElementById("cfgCloudTable").value.trim() || "school_platforms";
+      const slug = document.getElementById("cfgCloudSlug").value.trim() || "maarif-school-2026";
+      return { url, anonKey, table, slug };
+    }
+
+    async function pushToCloud() {
+      const { url, anonKey, table, slug } = readCloudInputs();
+      const statusEl = document.getElementById("cloudStatus");
+
+      if (!url || !anonKey) {
+        statusEl.textContent = "الحالة: يرجى إدخال رابط المشروع السحابي ومفتاح الوصول العام أولاً.";
+        statusEl.className = "status-box warn";
+        return false;
+      }
+
+      state.cloud.url = url;
+      state.cloud.anonKey = anonKey;
+      state.cloud.table = table;
+      state.cloud.slug = slug;
+      saveLocalState();
+
+      statusEl.textContent = "الحالة: جاري الاتصال بقاعدة البيانات السحابية ومزامنة البيانات...";
+      statusEl.className = "status-box warn";
+
+      const endpoint = `${url}/rest/v1/${encodeURIComponent(table)}?on_conflict=school_slug`;
+      const rowPayload = {
+        school_slug: slug,
+        school_code: state.school.code,
+        payload: {
+          school: state.school,
+          users: state.users,
+          announcements: state.announcements
+        },
+        updated_at: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: anonKey,
+            Authorization: `Bearer ${anonKey}`,
+            Prefer: "resolution=merge-duplicates,return=representation"
+          },
+          body: JSON.stringify([rowPayload])
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status}: ${errText}`);
+        }
+
+        const nowLabel = new Date().toLocaleTimeString("ar-IQ");
+        state.cloud.lastSync = nowLabel;
+        saveLocalState();
+        applyThemeAndInputs();
+        statusEl.textContent = `الحالة: تمت المزامنة السحابية بنجاح (${nowLabel}).`;
+        statusEl.className = "status-box ok";
+        return true;
+      } catch (err) {
+        statusEl.textContent = `الحالة: تعذر الاتصال بالسحابة (${err.message}). تحقق من الرابط والمفتاح وإنشاء الجدول.`;
+        statusEl.className = "status-box err";
+        return false;
+      }
+    }
+
+    async function saveAndSyncCloud() {
+      await pushToCloud();
+    }
+
+    async function pullFromCloud(showFeedback = false) {
+      const { url, anonKey, table, slug } = readCloudInputs();
+      const targetUrl = url || state.cloud.url;
+      const targetKey = anonKey || state.cloud.anonKey;
+      const targetTable = table || state.cloud.table || "school_platforms";
+      const targetSlug = slug || state.cloud.slug || "maarif-school-2026";
+      const statusEl = document.getElementById("cloudStatus");
+
+      if (!targetUrl || !targetKey) {
+        if (showFeedback) {
+          statusEl.textContent = "الحالة: لا توجد بيانات ربط سحابي محفوظة للسحب منها.";
+          statusEl.className = "status-box warn";
+        }
+        return false;
+      }
+
+      const endpoint = `${targetUrl.replace(/\/+$/, "")}/rest/v1/${encodeURIComponent(targetTable)}?school_slug=eq.${encodeURIComponent(targetSlug)}&select=payload,school_code,updated_at`;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "GET",
+          headers: {
+            apikey: targetKey,
+            Authorization: `Bearer ${targetKey}`
+          }
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+          const p = rows[0].payload;
+          if (p.school) state.school = { ...state.school, ...p.school };
+          if (Array.isArray(p.users) && p.users.length) state.users = p.users;
+          if (Array.isArray(p.announcements)) state.announcements = p.announcements;
+          state.cloud.url = targetUrl.replace(/\/+$/, "");
+          state.cloud.anonKey = targetKey;
+          state.cloud.table = targetTable;
+          state.cloud.slug = targetSlug;
+          state.cloud.lastSync = new Date().toLocaleTimeString("ar-IQ");
+          saveLocalState();
+          applyThemeAndInputs();
+          if (showFeedback) {
+            statusEl.textContent = `الحالة: تم سحب أحدث البيانات من السحابة بنجاح (${state.cloud.lastSync}).`;
+            statusEl.className = "status-box ok";
+          }
+          return true;
+        } else if (showFeedback) {
+          statusEl.textContent = "الحالة: الاتصال سليم ولكن لا يوجد سجل محفوظ بعد لهذا المعرف — اضغط حفظ ومزامنة الآن.";
+          statusEl.className = "status-box warn";
+        }
+      } catch (err) {
+        if (showFeedback) {
+          statusEl.textContent = `الحالة: تعذر السحب من السحابة (${err.message}).`;
+          statusEl.className = "status-box err";
+        }
+      }
+      return false;
+    }
+
+    applyThemeAndInputs();
+    if (state.cloud.url && state.cloud.anonKey) {
+      pullFromCloud(false);
+    }
+  </script>
+</body>
+</html>
