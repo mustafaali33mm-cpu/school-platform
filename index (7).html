@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>منصة تعلم-Learning platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --secondary: #1e88e5;
+      --accent: #0ea5e9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #102a43;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --success: #0d9488;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(9, 50, 86, 0.22);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-titles small {
+      display: block;
+      font-size: 11.5px;
+      opacity: 0.9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chip-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+    }
+
+    .dot.online {
+      background: #34d399;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      font-family: 'Cairo', sans-serif;
+      background: var(--card);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .cloud-card {
+      border: 2px solid #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.14);
+    }
+
+    .status-box {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .status-box.ok {
+      background: var(--success-bg);
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .status-box.err {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .status-box.warn {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .role-btn {
+      font-family: 'Cairo', sans-serif;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .announcement-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fafcff;
+    }
+
+    .announcement-item h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      color: var(--primary);
+    }
+
+    .announcement-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .announcement-item small {
+      display: block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  
+    .menu{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow);display:grid;padding:8px 12px}
+    .menu button{font-family:inherit;font-size:15px;font-weight:700;text-align:right;background:none;border:0;padding:12px;border-radius:10px;color:var(--text);cursor:pointer}
+    .menu button:hover{background:var(--bg)} .menu .out{color:var(--danger)}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+    .stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;box-shadow:var(--shadow)}
+    .stat b{display:block;font-size:26px;color:var(--primary)} .stat span{font-size:13px;color:var(--muted)}
+    .hero2{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff} .hero2 h2,.hero2 p{margin:0}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+    .sel{width:100%;padding:11px;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:14px;background:#fff}
+    .row .sel{width:auto}
+    .badge{background:var(--bg);color:var(--primary);border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:12px}
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:50">
+  <header class="topbar" style="position:relative">
+    <div class="brand-wrap">
+      <div class="brand-logo" id="headerLogo">م</div>
+      <div class="brand-titles"><h1 id="headerSchoolName">منصة تعلم-Learning platform</h1><small>رمز المدرسة: <span id="hCode"></span></small></div>
+    </div>
+    <div class="topbar-actions">
+      <span class="chip-badge"><span class="dot online"></span><span id="roleChip">زائر</span></span>
+      <button class="btn btn-sm btn-ghost hidden" id="menuBtn" onclick="$('menu').classList.toggle('hidden')">☰ القائمة</button>
+    </div>
+  </header>
+  <nav id="menu" class="menu hidden"></nav>
+</div>
+<main class="container">
+  <section id="v-login" class="card">
+    <div style="text-align:center;margin-bottom:12px">
+      <div class="brand-logo" id="loginLogo" style="margin:0 auto 10px;width:64px;height:64px;font-size:28px;background:var(--primary);color:#fff">م</div>
+      <h2 class="card-title" id="loginSchool" style="justify-content:center;font-size:22px"></h2>
+      <p class="card-desc">التبليغات • الواجبات • الدرجات • الحضور، بمكان واحد</p>
+    </div>
+    <form onsubmit="handleLogin(event)">
+      <div class="grid-2">
+        <div class="form-group"><label for="loginPhone">رقم الهاتف أو اسم المستخدم</label><input type="text" id="loginPhone" autocomplete="username" required /></div>
+        <div class="form-group"><label for="loginPassword">كلمة المرور</label><input type="password" id="loginPassword" autocomplete="current-password" required /></div>
+      </div>
+      <div class="btn-row"><button type="submit" class="btn btn-primary">دخول إلى المنصة</button></div>
+    </form>
+    <div class="status-box" id="loginStatus">الحالة: جاهز.</div>
+  </section>
+  <div id="view"></div>
+  <div class="footer-note" id="footName"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL="https://ysembyxwtsziytuifqmm.supabase.co";
+const SUPABASE_KEY="sb_publishable_XnVq75U3fc_6y6Barj8NhQ_o3KwhtoB";
+const SLUG="maarif-school-2026";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const sb2=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"sb-create-user"}});
+const $=id=>document.getElementById(id);
+const R={owner:"مدير النظام",manager:"مدير",deputy:"معاون",teacher:"مدرس",student:"طالب"};
+const ST={present:"حاضر",absent:"غائب",late:"متأخر"};
+let me=null,classes=[],school={name:"منصة تعلم-Learning platform"},cur="home";
+const isAdmin=()=>["owner","manager","deputy"].includes(me.role);
+const isStaff=()=>isAdmin()||me.role==="teacher";
+const toEmail=u=>{const v=u.trim().toLowerCase().replace(/\s+/g,"");return v.includes("@")?v:v+"@users.maarif.app"};
+const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const msg=(el,t,k)=>{el.textContent=t;el.className="status-box"+(k?" "+k:"")};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const cname=id=>(classes.find(c=>c.id===id)||{}).name||"";
+const clsOpts=(cur,all)=>(all?'<option value="">'+all+'</option>':"")+classes.map(c=>`<option value="${c.id}"${c.id===cur?" selected":""}>${esc(c.name)}</option>`).join("");
+const stuOf=async cid=>(await sb.from("profiles").select("id,name").eq("class_id",cid).eq("role","student").order("name")).data||[];
+const avgOf=l=>l.length?Math.round(l.reduce((s,x)=>s+x.score/x.max_score*100,0)/l.length):null;
+const statsHtml=a=>'<div class="stats">'+a.map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("")+"</div>";
+
+const VIEWS={
+ home:{t:"🏠 الرئيسية",ok:()=>true,r:vHome},
+ posts:{t:"📢 التبليغات والواجبات",ok:()=>true,r:vPosts},
+ att:{t:"🗓️ الحضور والغياب",ok:()=>true,r:vAtt},
+ grades:{t:"📊 الدرجات",ok:()=>true,r:vGrades},
+ classes:{t:"🏫 الصفوف",ok:()=>isAdmin(),r:vClasses},
+ users:{t:"👥 الحسابات",ok:()=>isAdmin(),r:vUsers},
+ settings:{t:"⚙️ هوية المدرسة",ok:()=>me.role==="owner",r:vSettings}
+};
+async function show(n){
+ if(!me||!VIEWS[n]||!VIEWS[n].ok())n="home";
+ cur=n;$("menu").classList.add("hidden");$("v-login").classList.add("hidden");
+ $("view").innerHTML='<div class="card">جاري التحميل...</div>';
+ await VIEWS[n].r();scrollTo(0,0);
+}
+function applySchool(s){
+ school=s;document.documentElement.style.setProperty("--primary",s.primary_color||"#0f4c81");
+ document.title=s.name;$("headerSchoolName").textContent=s.name;$("loginSchool").textContent=s.name;
+ $("footName").textContent=s.name;$("hCode").textContent=s.code||"";
+ $("headerLogo").textContent=$("loginLogo").textContent=s.logo_text||"م";
+}
+async function loadSchool(){const {data}=await sb.from("school_settings").select("*").eq("slug",SLUG).maybeSingle();applySchool(data||school)}
+async function loadClasses(){classes=(await sb.from("classes").select("id,name").order("name")).data||[]}
+
+async function handleLogin(e){
+ e.preventDefault();const st=$("loginStatus");msg(st,"جاري الدخول...","warn");
+ const {data,error}=await sb.auth.signInWithPassword({email:toEmail($("loginPhone").value),password:$("loginPassword").value});
+ if(error)return msg(st,"بيانات الدخول غير صحيحة.","err");
+ await enter(data.user);
+}
+async function enter(user){
+ const {data,error}=await sb.from("profiles").select("id,name,phone,role,class_id").eq("id",user.id).maybeSingle();
+ if(error||!data){msg($("loginStatus"),"تعذر تحميل الحساب. تأكد من تشغيل ملف الترقية SQL.","err");await sb.auth.signOut();return}
+ me=data;$("roleChip").textContent=R[me.role]||me.role;$("menuBtn").classList.remove("hidden");
+ await loadClasses();
+ $("menu").innerHTML=Object.keys(VIEWS).filter(k=>VIEWS[k].ok()).map(k=>`<button onclick="show('${k}')">${VIEWS[k].t}</button>`).join("")+'<button class="out" onclick="logout()">🚪 تسجيل الخروج</button>';
+ show("home");
+}
+async function logout(){
+ await sb.auth.signOut();me=null;$("menu").classList.add("hidden");$("menuBtn").classList.add("hidden");
+ $("roleChip").textContent="زائر";$("view").innerHTML="";$("loginPassword").value="";
+ $("v-login").classList.remove("hidden");msg($("loginStatus"),"تم تسجيل الخروج.");
+}
+
+function postsHtml(l){
+ if(!l.length)return '<div class="status-box">لا يوجد شيء حالياً.</div>';
+ return l.map(a=>`<div class="announcement-item"><h4><span class="badge">${esc(a.kind)}</span> ${esc(a.title)}</h4><p>${esc(a.body)}</p><small>${esc(a.author_name)} • ${a.created_at.slice(0,10)} • ${a.class_id?esc(cname(a.class_id)):"للجميع"}${a.due_date?" • التسليم: "+a.due_date:""}</small>${isAdmin()||a.author_id===me.id?`<div style="margin-top:8px"><button class="btn btn-outline btn-sm" onclick="delPost('${a.id}')">حذف</button></div>`:""}</div>`).join("");
+}
+async function vHome(){
+ const cnt=async(t,f)=>{let q=sb.from(t).select("id",{count:"exact",head:true});if(f)q=f(q);return (await q).count||0};
+ let s;
+ if(isStaff()){
+  const [a,b,c,d]=await Promise.all([cnt("profiles",q=>q.eq("role","student")),cnt("profiles",q=>q.eq("role","teacher")),cnt("classes"),cnt("announcements")]);
+  s=[["الطلاب",a],["المدرسون",b],["الصفوف",c],["التبليغات",d]];
+ }else{
+  const at=(await sb.from("attendance").select("status")).data||[],g=avgOf((await sb.from("grades").select("score,max_score")).data||[]);
+  s=[["نسبة الحضور",at.length?Math.round(at.filter(x=>x.status!=="absent").length/at.length*100)+"%":"-"],["معدل الدرجات",g===null?"-":g+"%"],["صفي",cname(me.class_id)||"-"]];
+ }
+ const {data}=await sb.from("announcements").select("*").order("created_at",{ascending:false}).limit(3);
+ $("view").innerHTML=`<div class="card hero2"><h2>مرحباً، ${esc(me.name)} 👋</h2><p>${R[me.role]} • ${esc(school.name)}</p></div>${statsHtml(s)}<div class="card"><h3 class="card-title">آخر التبليغات</h3>${postsHtml(data||[])}</div>`;
+}
+async function vPosts(){
+ const {data}=await sb.from("announcements").select("*").eq("school_slug",SLUG).order("created_at",{ascending:false});
+ const f=isStaff()?`<div class="card"><h3 class="card-title">نشر جديد</h3><div class="grid-2"><div class="form-group"><label>النوع</label><select id="pKind" class="sel"><option>تبليغ</option><option>واجب</option><option>امتحان</option></select></div><div class="form-group"><label>الصف</label><select id="pClass" class="sel">${clsOpts("","الكل")}</select></div><div class="form-group"><label>موعد التسليم (اختياري)</label><input type="date" id="pDue"/></div></div><div class="form-group"><label>العنوان</label><input id="pTitle"/></div><div class="form-group"><label>التفاصيل</label><textarea id="pBody" rows="3"></textarea></div><div class="btn-row"><button class="btn btn-primary" onclick="addPost()">نشر</button></div></div>`:"";
+ $("view").innerHTML=f+`<div class="card"><h3 class="card-title">التبليغات والواجبات</h3>${postsHtml(data||[])}</div>`;
+}
+async function addPost(){
+ const t=$("pTitle").value.trim(),b=$("pBody").value.trim();if(!t||!b)return;
+ const {error}=await sb.from("announcements").insert({school_slug:SLUG,title:t,body:b,kind:$("pKind").value,class_id:$("pClass").value||null,due_date:$("pDue").value||null,author_name:me.name});
+ if(error)return alert("تعذر النشر.");show("posts");
+}
+async function delPost(id){if(!confirm("حذف هذا العنصر؟"))return;await sb.from("announcements").delete().eq("id",id);show(cur)}
+
+async function vAtt(){
+ if(!isStaff()){
+  const l=(await sb.from("attendance").select("day,status").order("day",{ascending:false}).limit(60)).data||[],c=k=>l.filter(x=>x.status===k).length;
+  $("view").innerHTML=statsHtml([["حاضر",c("present")],["غائب",c("absent")],["متأخر",c("late")]])+`<div class="card"><h3 class="card-title">سجل حضوري</h3>${l.map(x=>`<div class="row"><span>${x.day}</span><b>${ST[x.status]}</b></div>`).join("")||"لا توجد سجلات."}</div>`;return;
+ }
+ $("view").innerHTML=`<div class="card"><h3 class="card-title">تسجيل الحضور</h3><div class="grid-2"><div class="form-group"><label>الصف</label><select id="aClass" class="sel" onchange="loadAtt()">${clsOpts("","اختر الصف")}</select></div><div class="form-group"><label>التاريخ</label><input type="date" id="aDay" value="${today()}" onchange="loadAtt()"/></div></div><div id="aList"></div><div class="status-box" id="aSt"></div></div>`;
+}
+async function loadAtt(){
+ const cid=$("aClass").value,day=$("aDay").value;if(!cid)return $("aList").innerHTML="";
+ const st=await stuOf(cid);
+ const at=st.length?(await sb.from("attendance").select("student_id,status").eq("day",day).in("student_id",st.map(s=>s.id))).data||[]:[];
+ const m=Object.fromEntries(at.map(a=>[a.student_id,a.status]));
+ $("aList").innerHTML=st.length?st.map(s=>`<div class="row"><span>${esc(s.name)}</span><select class="sel att" data-id="${s.id}">${Object.keys(ST).map(k=>`<option value="${k}"${(m[s.id]||"present")===k?" selected":""}>${ST[k]}</option>`).join("")}</select></div>`).join("")+'<div class="btn-row"><button class="btn btn-success" onclick="saveAtt()">حفظ الحضور</button></div>':"لا يوجد طلاب بهذا الصف.";
+}
+async function saveAtt(){
+ const day=$("aDay").value,rows=[...document.querySelectorAll(".att")].map(e=>({student_id:e.dataset.id,day,status:e.value}));
+ const {error}=await sb.from("attendance").upsert(rows,{onConflict:"student_id,day"});
+ msg($("aSt"),error?"تعذر الحفظ.":"تم حفظ الحضور.",error?"err":"ok");
+}
+
+async function vGrades(){
+ if(!isStaff()){
+  const l=(await sb.from("grades").select("subject,exam,score,max_score,created_at").order("created_at",{ascending:false})).data||[],a=avgOf(l);
+  $("view").innerHTML=statsHtml([["معدلي",a===null?"-":a+"%"],["عدد الدرجات",l.length]])+`<div class="card"><h3 class="card-title">درجاتي</h3>${l.map(x=>`<div class="row"><span>${esc(x.subject)} - ${esc(x.exam)}</span><b>${x.score}/${x.max_score}</b></div>`).join("")||"لا توجد درجات بعد."}</div>`;return;
+ }
+ $("view").innerHTML=`<div class="card"><h3 class="card-title">إدخال الدرجات</h3><div class="grid-2"><div class="form-group"><label>الصف</label><select id="gClass" class="sel" onchange="loadGr()">${clsOpts("","اختر الصف")}</select></div><div class="form-group"><label>المادة</label><input id="gSub"/></div><div class="form-group"><label>الامتحان</label><input id="gExam" placeholder="مثال: امتحان الشهر الأول"/></div><div class="form-group"><label>الدرجة العظمى</label><input id="gMax" type="number" value="100"/></div></div><div id="gList"></div><div class="status-box" id="gSt"></div></div>`;
+}
+async function loadGr(){
+ const cid=$("gClass").value;if(!cid)return $("gList").innerHTML="";const st=await stuOf(cid);
+ $("gList").innerHTML=st.length?st.map(s=>`<div class="row"><span>${esc(s.name)}</span><input type="number" class="gs" data-id="${s.id}" style="width:90px"/></div>`).join("")+'<div class="btn-row"><button class="btn btn-success" onclick="saveGr()">حفظ الدرجات</button></div>':"لا يوجد طلاب بهذا الصف.";
+}
+async function saveGr(){
+ const sub=$("gSub").value.trim(),ex=$("gExam").value.trim(),mx=+$("gMax").value;
+ const rows=[...document.querySelectorAll(".gs")].filter(e=>e.value!=="").map(e=>({student_id:e.dataset.id,subject:sub,exam:ex,score:+e.value,max_score:mx}));
+ if(!sub||!ex||!mx||!rows.length)return msg($("gSt"),"اكتب المادة والامتحان وأدخل درجة واحدة على الأقل.","err");
+ const {error}=await sb.from("grades").insert(rows);
+ if(!error)document.querySelectorAll(".gs").forEach(e=>e.value="");
+ msg($("gSt"),error?"تعذر الحفظ.":"تم حفظ "+rows.length+" درجة.",error?"err":"ok");
+}
+
+async function vClasses(){
+ await loadClasses();
+ $("view").innerHTML=`<div class="card"><h3 class="card-title">الصفوف والشُعب</h3><div class="form-group"><input id="cName" placeholder="مثال: الأول المتوسط - أ"/></div><div class="btn-row"><button class="btn btn-primary" onclick="addClass()">إضافة صف</button></div><div class="status-box" id="cSt"></div></div><div class="card">${classes.map(c=>`<div class="row"><span>${esc(c.name)}</span><button class="btn btn-outline btn-sm" onclick="delClass('${c.id}')">حذف</button></div>`).join("")||"لا توجد صفوف بعد."}</div>`;
+}
+async function addClass(){
+ const n=$("cName").value.trim();if(!n)return;
+ const {error}=await sb.from("classes").insert({name:n});
+ if(error)return msg($("cSt"),"تعذر الإضافة (الاسم مكرر؟).","err");show("classes");
+}
+async function delClass(id){if(!confirm("حذف الصف؟ سيُفصل طلابه عنه وتُحذف تبليغاته."))return;await sb.from("classes").delete().eq("id",id);show("classes")}
+
+async function vUsers(){
+ const {data}=await sb.from("profiles").select("id,name,phone,role,class_id").order("name");
+ const own=me.role==="owner",rl=own?["student","teacher","deputy","manager"]:["student","teacher"];
+ const ro=c=>rl.map(k=>`<option value="${k}"${k===c?" selected":""}>${R[k]}</option>`).join("");
+ const can=u=>u.id!==me.id&&(own||["student","teacher"].includes(u.role));
+ $("view").innerHTML=`<div class="card"><h3 class="card-title">إنشاء حساب</h3><div class="grid-2"><div class="form-group"><label>الاسم الكامل</label><input id="uName"/></div><div class="form-group"><label>الهاتف أو اسم المستخدم</label><input id="uPhone"/></div><div class="form-group"><label>كلمة المرور (6 أحرف+)</label><input id="uPass"/></div><div class="form-group"><label>الصفة</label><select id="uRole" class="sel">${ro("")}</select></div><div class="form-group"><label>الصف (للطالب)</label><select id="uClass" class="sel">${clsOpts("","بدون صف")}</select></div></div><div class="btn-row"><button class="btn btn-primary" onclick="createAcc()">إنشاء الحساب</button></div><div class="status-box" id="uSt"></div></div><div class="card"><h3 class="card-title">الحسابات (${(data||[]).length})</h3>${(data||[]).map(u=>`<div class="announcement-item"><h4>${esc(u.name)} <span class="badge">${R[u.role]}</span></h4><p>${esc(u.phone||"-")}${u.class_id?" • "+esc(cname(u.class_id)):""}</p>${can(u)?`<div class="grid-2"><select class="sel" onchange="upd('${u.id}',{role:this.value})">${ro(u.role)}</select><select class="sel" onchange="upd('${u.id}',{class_id:this.value||null})">${clsOpts(u.class_id,"بدون صف")}</select></div>`:""}</div>`).join("")}</div>`;
+}
+async function createAcc(){
+ const st=$("uSt"),name=$("uName").value.trim(),phone=$("uPhone").value.trim(),pass=$("uPass").value,role=$("uRole").value,cls=$("uClass").value||null;
+ if(!name||!phone||pass.length<6)return msg(st,"اكتب الاسم والهاتف وكلمة مرور من 6 أحرف على الأقل.","err");
+ msg(st,"جاري الإنشاء...","warn");
+ const {data,error}=await sb2.auth.signUp({email:toEmail(phone),password:pass,options:{data:{name,phone}}});
+ if(error||!data.user)return msg(st,"تعذر الإنشاء: "+(error?error.message:"الحساب موجود"),"err");
+ const p={};if(role!=="student")p.role=role;if(cls)p.class_id=cls;
+ if(Object.keys(p).length){const {error:e2}=await sb.from("profiles").update(p).eq("id",data.user.id);if(e2)return msg(st,"أُنشئ الحساب كطالب لكن تعذر ضبط الصفة أو الصف.","warn")}
+ await show("users");msg($("uSt"),"تم إنشاء الحساب ("+R[role]+").","ok");
+}
+async function upd(id,p){const {error}=await sb.from("profiles").update(p).eq("id",id);if(error)alert("تعذر التعديل.");show("users")}
+
+function vSettings(){
+ $("view").innerHTML=`<div class="card"><h3 class="card-title">هوية المدرسة (لمدير النظام فقط)</h3><div class="grid-2"><div class="form-group"><label>اسم المدرسة</label><input id="sName" value="${esc(school.name)}"/></div><div class="form-group"><label>رمز المدرسة</label><input id="sCode" value="${esc(school.code)}"/></div><div class="form-group"><label>نص الشعار</label><input id="sLogo" maxlength="4" value="${esc(school.logo_text||"م")}"/></div><div class="form-group"><label>اللون الأساسي</label><input type="color" id="sColor" value="${school.primary_color||"#0f4c81"}" style="height:44px;padding:4px"/></div></div><div class="btn-row"><button class="btn btn-success" onclick="saveSchool()">حفظ</button></div><div class="status-box" id="sSt"></div></div>`;
+}
+async function saveSchool(){
+ const row={slug:SLUG,name:$("sName").value.trim()||"المدرسة",code:$("sCode").value.trim(),logo_text:$("sLogo").value.trim()||"م",primary_color:$("sColor").value};
+ const {error}=await sb.from("school_settings").upsert(row);
+ if(error)return msg($("sSt"),"تعذر الحفظ (لمدير النظام فقط).","err");
+ applySchool(row);msg($("sSt"),"تم الحفظ.","ok");
+}
+
+(async()=>{await loadSchool();const {data}=await sb.auth.getSession();if(data.session)await enter(data.session.user)})();
+</script>
+</body>
+</html>
