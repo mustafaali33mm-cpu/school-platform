@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>منصة تعلم-Learning platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --secondary: #1e88e5;
+      --accent: #0ea5e9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #102a43;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --success: #0d9488;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(9, 50, 86, 0.22);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-titles small {
+      display: block;
+      font-size: 11.5px;
+      opacity: 0.9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chip-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+    }
+
+    .dot.online {
+      background: #34d399;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      font-family: 'Cairo', sans-serif;
+      background: var(--card);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .cloud-card {
+      border: 2px solid #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.14);
+    }
+
+    .status-box {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .status-box.ok {
+      background: var(--success-bg);
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .status-box.err {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .status-box.warn {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .role-btn {
+      font-family: 'Cairo', sans-serif;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .announcement-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fafcff;
+    }
+
+    .announcement-item h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      color: var(--primary);
+    }
+
+    .announcement-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .announcement-item small {
+      display: block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-logo" id="headerLogo">م</div>
+      <div class="brand-titles">
+        <h1 id="headerSchoolName">منصة تعلم-Learning platform</h1>
+        <small>منصة المتابعة المدرسية السحابية</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="chip-badge"><span class="dot" id="cloudDot"></span><span id="cloudIndicatorText">غير مهيأ</span></span>
+      <button class="btn btn-sm btn-ghost hidden" id="logoutBtn" onclick="logoutUser()">خروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="nav-tabs" id="mainTabs">
+      <button class="tab-btn active" data-tab="loginTab" onclick="switchTab('loginTab')">تسجيل الدخول</button>
+      <button class="tab-btn hidden" id="tabPortalBtn" data-tab="portalTab" onclick="switchTab('portalTab')">لوحة المنصة</button>
+      <button class="tab-btn hidden" id="tabUsersBtn" data-tab="usersTab" onclick="switchTab('usersTab')">إدارة الحسابات</button>
+      <button class="tab-btn hidden" id="tabSettingsBtn" data-tab="settingsTab" onclick="switchTab('settingsTab')">إعدادات المدرسة</button>
+    </div>
+
+    <section id="loginTab" class="card">
+      <h2 class="card-title" id="loginTitle">الدخول إلى المنصة المدرسية</h2>
+      <p class="card-desc">أدخل رقم الهاتف أو اسم المستخدم وكلمة المرور.</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="loginPhone">رقم الهاتف أو اسم المستخدم</label>
+            <input type="text" id="loginPhone" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">كلمة المرور</label>
+            <input type="password" id="loginPassword" autocomplete="current-password" required />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="submitBtn">دخول إلى المنصة</button>
+        </div>
+      </form>
+      <div class="status-box" id="loginStatus">الحالة: جاهز.</div>
+    </section>
+
+    <section id="portalTab" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2 class="card-title" id="welcomeTitle">مرحباً</h2>
+          <p class="card-desc" id="welcomeMeta"></p>
+        </div>
+        <span class="pill" id="activeRolePill"></span>
+      </div>
+
+      <div id="staffComposer" class="hidden" style="margin-bottom:18px; padding-top:12px; border-top:1px solid var(--border);">
+        <h3 style="margin:0 0 10px; font-size:15px; color:var(--primary);">نشر تبليغ أو واجب جديد</h3>
+        <div class="form-group">
+          <label for="postTitle">العنوان</label>
+          <input type="text" id="postTitle" />
+        </div>
+        <div class="form-group">
+          <label for="postBody">التفاصيل</label>
+          <textarea id="postBody" rows="3"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="addAnnouncement()">نشر</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:15px; color:var(--primary);">التبليغات والأنشطة المدرسية</h3>
+        <button class="btn btn-outline btn-sm" onclick="loadAnnouncements()">تحديث</button>
+      </div>
+      <div id="announcementsList"></div>
+    </section>
+
+    <section id="usersTab" class="hidden">
+      <div class="card">
+        <h2 class="card-title">إنشاء حساب جديد</h2>
+        <p class="card-desc">أنشئ حساب طالب أو مدرس، ثم أعطه رقم الهاتف وكلمة المرور.</p>
+        <div class="grid-2">
+          <div class="form-group"><label for="newName">الاسم الكامل</label><input type="text" id="newName" /></div>
+          <div class="form-group"><label for="newPhone">رقم الهاتف أو اسم المستخدم</label><input type="text" id="newPhone" /></div>
+          <div class="form-group"><label for="newPass">كلمة المرور (6 أحرف على الأقل)</label><input type="text" id="newPass" /></div>
+          <div class="form-group"><label for="newRole">الصفة</label>
+            <select id="newRole" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:14px;background:#fff"><option value="student">طالب</option><option value="teacher">مدرس</option></select></div>
+        </div>
+        <div class="btn-row"><button type="button" class="btn btn-primary" onclick="createAccount()">إنشاء الحساب</button></div>
+        <div class="status-box" id="usersStatus"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">الحسابات المسجلة</h2>
+        <div id="usersList"></div>
+      </div>
+    </section>
+
+    <section id="settingsTab" class="hidden">
+      <div class="card">
+        <h2 class="card-title">إعدادات هوية المدرسة</h2>
+        <p class="card-desc">متاحة للإدارة فقط، والصلاحية مفروضة من قاعدة البيانات.</p>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="cfgSchoolName">اسم المدرسة</label>
+            <input type="text" id="cfgSchoolName" />
+          </div>
+          <div class="form-group">
+            <label for="cfgLogoText">نص الشعار المختصر</label>
+            <input type="text" id="cfgLogoText" maxlength="4" />
+          </div>
+          <div class="form-group">
+            <label for="cfgPrimaryColor">اللون الأساسي</label>
+            <input type="color" id="cfgPrimaryColor" value="#0f4c81" style="height:44px; padding:4px;" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-success" onclick="saveSchoolIdentity()">حفظ</button>
+        </div>
+        <div class="status-box" id="cfgStatus"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">منصة تعلم-Learning platform</div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+  <script>
+    // ضع هنا رابط المشروع والمفتاح العام (anon/publishable). هذا المفتاح عام بطبيعته والحماية الفعلية من RLS.
+    const SUPABASE_URL = "https://ysembyxwtsziytuifqmm.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_XnVq75U3fc_6y6Barj8NhQ_o3KwhtoB";
+    const SCHOOL_SLUG = "maarif-school-2026";
+
+    const sb = (SUPABASE_URL && SUPABASE_KEY) ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    const $ = (id) => document.getElementById(id);
+    const ROLE_AR = { student: "طالب", teacher: "مدرس", admin: "إدارة" };
+    let profile = null;
+
+    const toEmail = (u) => { const v = u.trim().toLowerCase().replace(/\s+/g, ""); return v.includes("@") ? v : v + "@users.maarif.app"; };
+    const escapeHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+    function setStatus(el, msg, kind) {
+      el.textContent = msg;
+      el.className = "status-box" + (kind ? " " + kind : "");
+    }
+
+    function applySchool(s) {
+      document.documentElement.style.setProperty("--primary", s.primary_color || "#0f4c81");
+      document.title = s.name || "المنصة المدرسية";
+      $("headerSchoolName").textContent = s.name || "";
+      $("headerLogo").textContent = s.logo_text || "م";
+      $("cfgSchoolName").value = s.name || "";
+      $("cfgLogoText").value = s.logo_text || "م";
+      $("cfgPrimaryColor").value = s.primary_color || "#0f4c81";
+    }
+
+    async function loadSchool() {
+      const { data } = await sb.from("school_settings").select("*").eq("slug", SCHOOL_SLUG).maybeSingle();
+      if (data) applySchool(data);
+    }
+
+    function switchTab(tabId) {
+      if (tabId !== "loginTab" && !profile) tabId = "loginTab";
+      if ((tabId === "settingsTab" || tabId === "usersTab") && profile.role !== "admin") tabId = "portalTab";
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      ["loginTab", "portalTab", "usersTab", "settingsTab"].forEach((id) => $(id).classList.toggle("hidden", id !== tabId));
+      if (tabId === "usersTab") loadUsers();
+    }
+
+    function renderSession() {
+      const loggedIn = !!profile;
+      $("logoutBtn").classList.toggle("hidden", !loggedIn);
+      $("tabPortalBtn").classList.toggle("hidden", !loggedIn);
+      $("tabSettingsBtn").classList.toggle("hidden", !(loggedIn && profile.role === "admin"));
+      $("tabUsersBtn").classList.toggle("hidden", !(loggedIn && profile.role === "admin"));
+      $("staffComposer").classList.toggle("hidden", !(loggedIn && profile.role !== "student"));
+      if (loggedIn) {
+        $("welcomeTitle").textContent = "مرحباً، " + profile.name;
+        $("welcomeMeta").textContent = "الهاتف: " + (profile.phone || "-");
+        $("activeRolePill").textContent = ROLE_AR[profile.role] || profile.role;
+      } else {
+        $("announcementsList").innerHTML = "";
+      }
+    }
+
+    async function enterSession(user) {
+      const { data, error } = await sb.from("profiles").select("name,phone,role").eq("id", user.id).maybeSingle();
+      if (error || !data) {
+        setStatus($("loginStatus"), "تعذر تحميل ملف الحساب. تأكد من تشغيل ملف setup.sql.", "err");
+        await sb.auth.signOut();
+        return;
+      }
+      profile = { ...data, id: user.id };
+      renderSession();
+      await loadAnnouncements();
+      setStatus($("loginStatus"), "تم تسجيل الدخول بنجاح.", "ok");
+      switchTab("portalTab");
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const st = $("loginStatus");
+      if (!sb) return setStatus(st, "لم يتم ضبط SUPABASE_URL و SUPABASE_KEY داخل الملف.", "err");
+      const phone = $("loginPhone").value.trim();
+      const password = $("loginPassword").value;
+      setStatus(st, "جاري المعالجة...", "warn");
+
+      const { data, error } = await sb.auth.signInWithPassword({ email: toEmail(phone), password });
+      if (error) return setStatus(st, "بيانات الدخول غير صحيحة.", "err");
+      await enterSession(data.user);
+    }
+
+    async function logoutUser() {
+      await sb.auth.signOut();
+      profile = null;
+      $("loginPassword").value = "";
+      renderSession();
+      switchTab("loginTab");
+      setStatus($("loginStatus"), "تم تسجيل الخروج.");
+    }
+
+    async function loadAnnouncements() {
+      const list = $("announcementsList");
+      const { data, error } = await sb.from("announcements")
+        .select("id,title,body,author_id,author_name,created_at")
+        .eq("school_slug", SCHOOL_SLUG).order("created_at", { ascending: false });
+      if (error) return (list.innerHTML = '<div class="status-box err">تعذر تحميل التبليغات.</div>');
+      if (!data.length) return (list.innerHTML = '<div class="status-box">لا توجد تبليغات منشورة حالياً.</div>');
+      list.innerHTML = data.map((a) => {
+        const canDelete = profile && (profile.role === "admin" || a.author_id === profile.id);
+        return `<div class="announcement-item">
+          <h4>${escapeHtml(a.title)}</h4>
+          <p>${escapeHtml(a.body)}</p>
+          <small>بواسطة: ${escapeHtml(a.author_name || "الإدارة")} • ${escapeHtml(a.created_at.slice(0, 10))}</small>
+          ${canDelete ? `<div style="margin-top:8px"><button class="btn btn-outline btn-sm" onclick="deleteAnnouncement('${escapeHtml(a.id)}')">حذف</button></div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    async function addAnnouncement() {
+      const title = $("postTitle").value.trim();
+      const body = $("postBody").value.trim();
+      if (!title || !body) return;
+      const { error } = await sb.from("announcements").insert({ school_slug: SCHOOL_SLUG, title, body, author_name: profile.name });
+      if (error) return alert("لا تملك صلاحية النشر أو حدث خطأ.");
+      $("postTitle").value = "";
+      $("postBody").value = "";
+      await loadAnnouncements();
+    }
+
+    async function deleteAnnouncement(id) {
+      if (!confirm("حذف هذا التبليغ؟")) return;
+      const { error } = await sb.from("announcements").delete().eq("id", id);
+      if (error) return alert("تعذر الحذف.");
+      await loadAnnouncements();
+    }
+
+    async function saveSchoolIdentity() {
+      const st = $("cfgStatus");
+      const row = {
+        slug: SCHOOL_SLUG,
+        name: $("cfgSchoolName").value.trim() || "المدرسة",
+        logo_text: $("cfgLogoText").value.trim() || "م",
+        primary_color: $("cfgPrimaryColor").value || "#0f4c81"
+      };
+      const { error } = await sb.from("school_settings").upsert(row);
+      if (error) return setStatus(st, "تعذر الحفظ (للإدارة فقط).", "err");
+      applySchool(row);
+      setStatus(st, "تم الحفظ لجميع المستخدمين.", "ok");
+    }
+
+    // عميل ثانٍ بدون حفظ جلسة، حتى لا يخرج المدير من حسابه عند إنشاء حساب لغيره
+    const sb2 = sb ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "sb-create-user" } }) : null;
+
+    async function createAccount() {
+      const st = $("usersStatus");
+      const name = $("newName").value.trim();
+      const phone = $("newPhone").value.trim();
+      const password = $("newPass").value;
+      const role = $("newRole").value;
+      if (!name || !phone || password.length < 6) return setStatus(st, "اكتب الاسم والهاتف وكلمة مرور من 6 أحرف على الأقل.", "err");
+      setStatus(st, "جاري إنشاء الحساب...", "warn");
+      const { data, error } = await sb2.auth.signUp({ email: toEmail(phone), password, options: { data: { name, phone } } });
+      if (error || !data.user) return setStatus(st, "تعذر الإنشاء: " + (error ? error.message : "الحساب موجود مسبقاً"), "err");
+      if (role !== "student") {
+        const { error: e2 } = await sb.from("profiles").update({ role }).eq("id", data.user.id);
+        if (e2) return setStatus(st, "تم إنشاء الحساب كطالب، لكن تعذر تغيير الصفة.", "warn");
+      }
+      ["newName", "newPhone", "newPass"].forEach((id) => ($(id).value = ""));
+      setStatus(st, `تم إنشاء الحساب (${ROLE_AR[role]}). الهاتف: ${phone}`, "ok");
+      loadUsers();
+    }
+
+    async function loadUsers() {
+      const list = $("usersList");
+      const { data, error } = await sb.from("profiles").select("id,name,phone,role").order("name");
+      if (error) return (list.innerHTML = '<div class="status-box err">تعذر تحميل الحسابات.</div>');
+      const opt = (v, cur) => `<option value="${v}"${v === cur ? " selected" : ""}>${ROLE_AR[v]}</option>`;
+      list.innerHTML = data.map((u) => `<div class="announcement-item">
+        <h4>${escapeHtml(u.name)}</h4>
+        <p>${escapeHtml(u.phone || "-")}</p>
+        ${u.id === profile.id ? `<small>${ROLE_AR[u.role]} (حسابك)</small>` :
+          `<select onchange="changeRole('${escapeHtml(u.id)}', this.value)" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:14px;background:#fff">${opt("student", u.role)}${opt("teacher", u.role)}${opt("admin", u.role)}</select>`}
+      </div>`).join("");
+    }
+
+    async function changeRole(id, role) {
+      const { error } = await sb.from("profiles").update({ role }).eq("id", id);
+      if (error) alert("تعذر تغيير الصفة.");
+      loadUsers();
+    }
+
+    (async () => {
+      renderSession();
+      if (!sb) return setStatus($("loginStatus"), "الحالة: ضع SUPABASE_URL و SUPABASE_KEY داخل الملف أولاً.", "warn");
+      $("cloudDot").classList.add("online");
+      $("cloudIndicatorText").textContent = "سحابي";
+      await loadSchool();
+      const { data } = await sb.auth.getSession();
+      if (data.session) await enterSession(data.session.user);
+    })();
+  </script>
+</body>
+</html>
